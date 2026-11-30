@@ -184,3 +184,30 @@
 }
 
 .histagent-page .ha-chat-welcome .histagent-generate { margin-top: 16px; min-height: 42px; }
+
+/* Keep the selected spot and its primary action together. */
+#histagent-mobile-generate, #histagent-open-settings, #histagent-settings > summary { display: none; }
+.histagent-page #histagent-selection-badge { display: block; padding: 0; border: 0; background: none; color: #263528; font-size: 15px; font-weight: 600; }
+.histagent-selection-summary > div { min-width: 0; }
+.histagent-page #histagent-image-name { font-family: var(--sans); line-height: 1.4; }
+.ha-map-meta #histagent-spot-count { font: 11px/1.5 var(--mono); color: #67717f; }
+.ha-map-meta { text-align: right; display: grid; gap: 4px; justify-items: end; }
+.histagent-page .ha-chat-welcome .histagent-generate { min-width: 0; background: transparent; border-color: #d3dbe9; color: #304f94; box-shadow: none; }
+.histagent-page .ha-chat-welcome .histagent-generate:hover { background: #f1f4fb; }
+.histagent-results[data-ready=false] :is(.ha-evidence-panel,.atlas-chat-form,.ha-chat-prompts) { display: none; }
+.histagent-page .histagent-results[data-ready=false] { grid-template-rows: minmax(0,1fr); }
+.histagent-page .histagent-results[data-ready=true] #histagent-evidence-badge { font: 600 15px var(--sans); color: #263528; }
+.histagent-page .histagent-results[data-ready=true] #histagent-conversation-title { font-size: 18px; }
+@media (max-width:760px) {
+  #histagent-mobile-generate, #histagent-open-settings { display: inline-block; }
+  #histagent-open-settings { background: none; border: 0; color: #365589; text-decoration: underline; text-underline-offset: 3px; padding: 3px 0; font: inherit; font-size: 12px; }
+  .histagent-page .histagent-results { grid-row: 2; }
+  .histagent-page .histagent-controls { grid-row: 3; display: block; }
+  #histagent-settings > summary { display: list-item; padding: 10px 0; font-weight: 600; cursor: pointer; scroll-margin-top: 80px; }
+  #histagent-settings[open] > summary { margin-bottom: 16px; }
+  .histagent-page .histagent-results[data-ready=false], .histagent-page .histagent-results[data-ready=false] .histagent-chat-section { min-height: 0; }
+  .histagent-page .histagent-selection-summary { align-items: center; }
+  .histagent-page .histagent-selection-summary > div { flex: 1 1 165px; }
+  .histagent-page .histagent-selection-summary .histagent-generate { flex: 0 0 auto; }
+  .histagent-page .histagent-results[data-ready=false] .ha-chat-welcome { padding-block: 10px 24px; }
+}
