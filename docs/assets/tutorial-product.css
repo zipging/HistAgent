@@ -107,3 +107,50 @@
 .ha-tutorials .nb-nav-chapter[aria-current=page] { background: #e7eee4; box-shadow: inset 2px 0 #356548; }
 .ha-tutorials .nb-page .eyebrow { color: #45644d; font-family: var(--mono); }
 @media (max-width:1100px) { .ha-tutorials .nb-overview-meta { text-align: left; } }
+
+/* Table of contents and notebook reading measure. */
+.ha-tutorials .nb-page :is(.jp-MarkdownOutput,.text_cell_render) h1,
+.ha-tutorials .nb-overview-hero h1 { font-size:clamp(32px,3.3vw,46px); line-height:1.12; letter-spacing:-.035em; }
+.ha-tutorials .nb-page :is(.jp-MarkdownOutput,.text_cell_render) :is(p,li) { font-size:17px; line-height:1.65; max-width:78ch; }
+.ha-tutorials .nb-page :is(.highlight pre,.jp-InputArea-editor pre,.jp-OutputArea-output pre,.output_area pre) { font-size:15px !important; line-height:1.65 !important; }
+.ha-tutorials .nb-sidebar-heading h2 {font-size:18px;}
+.ha-tutorials .nb-sidebar { padding-inline:16px; }
+.ha-tutorials .nb-nav-number,.ha-tutorials .nb-subnav a {font-size:14px !important;}
+.ha-tutorials .nb-nav-chapter strong,.ha-tutorials .nb-toolbar :is(strong,.nb-download) {font-size:16px;}
+.ha-tutorials .nb-toolbar > span {font-size:15px;}
+.ha-tutorials:not(.tutorial-contents) .nb-workspace {grid-template-columns:clamp(240px,20vw,300px) minmax(0,1fr);}
+.ha-tutorials.tutorial-contents .nb-workspace {display:block;min-height:0;}
+.ha-tutorials.tutorial-contents .nb-overview {display:grid; grid-template-columns:minmax(240px,.7fr) minmax(0,1.5fr); column-gap:clamp(36px,6vw,96px); padding:clamp(32px,5vw,78px) clamp(20px,5vw,78px); max-width:1360px; }
+.ha-tutorials .nb-overview-hero {padding:0;border:0;}
+.ha-tutorials .nb-overview-hero h1 {margin:0 0 18px;}
+.ha-tutorials .nb-overview-hero .lede,.ha-tutorials .nb-reading-note p {font-size:17px;line-height:1.65;}
+.ha-tutorials .nb-overview-hero > a {display:inline-block; margin-top:18px;color:#205542;font-size:16px;text-underline-offset:4px;}
+.nb-library ol {list-style:none;counter-reset:notebooks;margin:0;padding:0;}
+.nb-library li {counter-increment:notebooks;border-top:1px solid #cbd3ca;}
+.nb-library li:last-child {border-bottom:1px solid #cbd3ca;}
+.nb-library li>a {display:grid;grid-template-columns:2.4em 1fr;column-gap:14px;padding:22px 0;color:#28362c;text-decoration:none;}
+.nb-library li>a::before {content:counter(notebooks,decimal-leading-zero);grid-column:1;grid-row:1/3;color:#41614b;font:500 18px/1.5 var(--sans);}
+.nb-library li h2 {margin:0;color:inherit;font:500 clamp(21px,1.75vw,27px)/1.25 var(--sans);letter-spacing:-.02em;}
+.nb-library li p {grid-column:2;margin:8px 0 0;color:#46554c;font-size:16px;line-height:1.55;}
+.nb-library li>a:hover h2 {text-decoration:underline;text-underline-offset:3px;}
+.ha-tutorials .nb-reading-note {grid-column:1/-1; margin-top:42px; border-top:1px solid #cad4ca; padding-block:30px;}
+@media(max-width:900px){
+ .ha-tutorials .nb-sidebar {display:none;}
+ .ha-tutorials .nb-toolbar > span > a,.ha-tutorials .nb-toolbar > span > span {display:inline;}
+ .ha-tutorials .nb-toolbar strong {font-size:14px;}
+ .ha-tutorials.tutorial-contents .nb-overview {grid-template-columns:1fr;gap:20px;}
+ .ha-tutorials .nb-reading-note {margin-top:12px;}
+}
+@media(max-width:540px){
+ .ha-tutorials .nb-toolbar .nb-download {font-size:14px;}
+ .ha-tutorials .nb-toolbar > span > strong,.ha-tutorials .nb-toolbar > span > span {display:none;}
+ .ha-tutorials .nb-toolbar > span > a::before {content:"← ";}
+ .ha-tutorials .nb-overview-hero .lede,.ha-tutorials .nb-page :is(.jp-MarkdownOutput,.text_cell_render) :is(p,li) {font-size:16px;}
+ .nb-library li>a {grid-template-columns:1.65em 1fr;gap:0 10px;padding:18px 0;}
+}
+.ha-tutorials .nb-mobile-chapters {display:none;}
+@media(max-width:900px){
+ .ha-tutorials .nb-mobile-chapters {display:block;margin:0 0 22px;padding:12px 0;border-block:1px solid var(--nb-line);}
+ .nb-mobile-chapters summary {font-size:16px;cursor:pointer;color:#205542;}
+ .ha-tutorials .nb-mobile-chapters .nb-subnav {display:grid;margin:10px 0;padding:0 12px;}
+}

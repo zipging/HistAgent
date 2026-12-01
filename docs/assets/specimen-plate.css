@@ -7,15 +7,14 @@
   background: var(--paper);
   color: var(--print);
 }
-.ha-home .ha-shell { max-width: 1400px; padding-inline: clamp(18px,5.2vw,84px); }
+.ha-home .ha-shell { max-width: 1580px; padding-inline: clamp(20px,4.5vw,72px); }
 
 .plate-hero { display:grid; grid-template-columns:minmax(275px,.76fr) minmax(0,1.65fr); gap:2%; align-items:center; min-height:min(600px,48vw); padding:45px 0 30px; }
 .plate-title { position:relative; z-index:2; }
-.ha-home .plate-title h1 { margin:0; color:var(--print); font:normal clamp(70px,7.7vw,126px)/1 Georgia,"Times New Roman",serif; letter-spacing:-.073em; }
+.ha-home .plate-title h1 { margin:0; color:var(--print); font:normal clamp(54px,5.2vw,82px)/1 Georgia,"Times New Roman",serif; letter-spacing:-.073em; }
 .plate-title p { margin:16px 0 0; color:#38463b; font:normal clamp(20px,2.05vw,32px)/1.24 Georgia,serif; }
-.plate-title small { display:block; margin-top:16px; font:12px/1.5 var(--sans); color:var(--quiet); }
 .plate-actions { display:flex; align-items:center; gap:18px; flex-wrap:wrap; margin-top:28px; }
-.plate-actions a { color:var(--pin); text-decoration:none; font:500 14px/1.35 var(--sans); padding-block:10px; }
+.plate-actions a { color:var(--pin); text-decoration:none; font:500 17px/1.35 var(--sans); padding-block:10px; }
 .plate-actions .plate-primary { display:inline-flex; gap:16px; align-items:center; padding:12px 17px; background:var(--pin); border-radius:5px; color:white; }
 .plate-actions .plate-primary:hover { background:#113b2c; }
 .plate-actions a:not(.plate-primary):hover { text-decoration:underline; }
@@ -24,10 +23,8 @@
 .plate-world { position:absolute; inset:0; }
 .specimen-wheel { position:absolute; inset:0; margin:0; padding:0; list-style:none; }
 .specimen-wheel li { position:absolute; left:50%; top:50%; width:11.8cqw; height:14.2cqw; z-index:var(--depth); transform:translate(-50%,-50%) perspective(155cqw) rotateZ(-10deg) rotateX(-25deg) translate3d(calc(var(--x)*100cqw),0,calc(var(--z)*100cqw)) rotateY(var(--yaw)); border:1px solid #bdbcb6; border-radius:2px; background:linear-gradient(130deg,#fdfdf9,#e3e4de); box-shadow:1px 1px 0 #c7cbc2,2px 3px 6px #36352a21; }
-.specimen-wheel img { display:block; width:calc(100% - 5px); height:80%; object-fit:cover; margin:2px auto 0; }
-.specimen-wheel li span { display:block; position:absolute; left:8%; bottom:4%; font:500 clamp(5px,.81cqw,9px)/1 var(--mono); letter-spacing:.055em; color:#546055; }
-.plate-caption { display:flex; justify-content:space-between; gap:6px; align-items:center; min-height:38px; border-top:1px solid var(--rule); color:var(--quiet); font:11px/1.4 var(--mono); }
-.plate-caption i { font-style:normal; margin:0 4px; }
+.specimen-wheel img { display:block; width:calc(100% - 5px); height:calc(100% - 5px); object-fit:cover; margin:2px auto 0; }
+.plate-caption { display:flex; justify-content:flex-end; align-items:center; min-height:40px; color:var(--quiet); font:15px/1.45 var(--sans); }
 .plate-caption button { background:transparent; border:0; color:var(--pin); padding:10px 0 10px 10px; font:inherit; cursor:pointer; }
 .plate-caption button::before { content:"Ⅱ"; margin-right:7px; }
 .plate-caption button[data-playing=false]::before { content:"▷"; }
@@ -44,10 +41,45 @@
  .ha-home .ha-shell { padding-inline:20px; }
  .plate-hero { display:flex; flex-direction:column; gap:8px; align-items:stretch; padding:28px 0 13px; }
  .plate-title { text-align:center; }
- .ha-home .plate-title h1 { font-size:clamp(56px,12vw,88px); }
+ .ha-home .plate-title h1 { font-size:clamp(48px,10vw,64px); }
  .plate-title p { margin-top:7px; font-size:20px; }
  .plate-actions { margin-top:15px; justify-content:center; }
- .plate-title small { font-size:11px; margin-top:9px; }
  .plate-stage { height:64cqw; }
- .plate-caption { font-size:10px; }
+ .plate-caption { font-size:15px; }
+}
+
+.plate-title h1 { display:flex; align-items:center; gap:.18em; }
+.plate-title h1 img { width:.92em; height:.92em; }
+.ha-home .case-study { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); background:#eaf0e9; margin:12px 0 0; }
+.case-tissue { position:relative; min-height:350px; }
+.case-tissue svg { position:absolute; inset:0; width:100%; height:100%; }
+.case-readout { padding:clamp(28px,3.8vw,64px); align-self:center; }
+.case-readout h2 { margin:0; color:var(--print); font:normal clamp(32px,3.4vw,52px)/1.06 Georgia,serif; letter-spacing:-.04em; }
+.case-readout p { max-width:40ch; margin:18px 0; font:17px/1.55 var(--sans); color:#34473c; }
+.case-readout ol { counter-reset:gene; display:flex; flex-wrap:wrap; gap:10px 18px; margin:0 0 24px; padding:0; list-style:none; }
+.case-readout li { counter-increment:gene; font:600 18px/1.5 var(--sans); }
+.case-readout li::before { content:counter(gene) "."; font-weight:400; margin-right:4px; }
+.case-readout a,.ha-home .ha-text-link { font:500 17px/1.5 var(--sans); color:var(--pin); text-underline-offset:4px; }
+.ha-home .ha-corpus { padding:28px 0; }
+.ha-home .ha-corpus span,.ha-home .ha-method-list li p,.ha-home .ha-notebook-row p,
+.ha-home .ha-method-figure figcaption a,.ha-home .ha-notebook-meta,.ha-home .ha-notebook-arrow { font:normal 16px/1.55 var(--sans); }
+.ha-home .ha-method-copy > p:not(.ha-eyebrow),.ha-home .ha-section-heading > p { font-size:18px; line-height:1.6; }
+.ha-home .ha-method-grid { display:flex; flex-direction:column; align-items:stretch; }
+.ha-home .ha-method-copy { order:-1; }
+.ha-home .ha-method-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr)); gap:24px; }
+.ha-home .ha-method-list li strong,.ha-home .ha-notebook-row h3 { font:550 21px/1.35 var(--sans); }
+.ha-home .ha-method-figure { padding:0; border:0; }
+.ha-home .ha-method-figure img { width:100%; max-height:none; }
+.ha-home .ha-method-figure figcaption { justify-content:flex-end; }
+.ha-home .ha-notebook-row { grid-template-columns:minmax(0,1fr) minmax(150px,.47fr) auto; }
+.ha-home .ha-notebook-meta { grid-column:auto; grid-row:auto; }
+@media(max-width:760px) {
+  .plate-title h1 { justify-content:center; }
+  .ha-home .case-study { grid-template-columns:1fr; }
+  .case-tissue { min-height:0; aspect-ratio:1.42; }
+  .case-readout { padding:24px; }
+  .case-readout h2 br { display:none; }
+  .ha-home .ha-notebook-row { grid-template-columns:minmax(0,1fr); gap:6px; }
+  .ha-home .ha-notebook-meta { grid-column:1; text-align:left; }
+  .ha-home .ha-notebook-arrow { display:none; }
 }

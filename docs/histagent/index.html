@@ -13,8 +13,8 @@
     <link rel="stylesheet" href="/assets/histagent-workbench.css?v=20260819atlas1">
     <link rel="stylesheet" href="/assets/design-system.css?v=20261114-figure2-logo1">
     <link rel="stylesheet" href="/assets/editorial.css?v=20261114-lighttable">
-    <link rel="stylesheet" href="/assets/product-shell.css?v=20261126brand">
-    <link rel="stylesheet" href="/assets/agent-workspace.css?v=20261201plate">
+    <link rel="stylesheet" href="/assets/product-shell.css?v=20261201reading">
+    <link rel="stylesheet" href="/assets/agent-workspace.css?v=20261201readable">
   </head>
   <body class="atlas-page histagent-page ha-product-site">
     <a class="skip-link" href="#histagent-workbench">Skip to HistAgent</a>
@@ -37,12 +37,8 @@
     <main class="atlas-main" id="histagent-workbench">
       <section class="atlas-product histagent-product" aria-label="HistAgent image analysis workbench">
         <header class="atlas-product-bar histagent-product-bar">
-          <div class="ha-workspace-heading"><span>Workspace /</span><h1>Image analysis</h1></div>
-          <ol class="histagent-steps" aria-label="Analysis workflow">
-            <li class="complete" data-step="image"><span>1</span><strong>Tissue image</strong></li>
-            <li class="active" data-step="spot"><span>2</span><strong>Select spot</strong></li>
-            <li data-step="evidence"><span>3</span><strong>Evidence card</strong></li>
-          </ol>
+          <div class="ha-workspace-heading"><strong>HistAgent Workbench</strong></div>
+
           <button class="histagent-generate" id="histagent-mobile-generate" type="button" disabled>
             Generate evidence card
           </button>
@@ -50,11 +46,10 @@
 
         <div class="histagent-workspace">
           <aside class="histagent-controls" aria-label="Image and spot setup">
-            <details id="histagent-settings" open>
+            <details id="histagent-settings">
               <summary>Image settings</summary>
               <div class="atlas-panel-heading">
                 <p>Tissue image</p>
-                <span class="ha-panel-caption">Use the example or add your own.</span>
               </div>
 
               <label class="histagent-upload" id="histagent-upload-zone" for="histagent-file">
@@ -145,7 +140,7 @@
           <section class="histagent-tissue-panel" aria-labelledby="tissue-map-title">
             <header class="atlas-map-header histagent-tissue-header">
               <div>
-                <h2 id="tissue-map-title">Tissue spot selection</h2>
+                <h1 id="tissue-map-title"><span class="ha-desktop-slide-title">HistAgent Workbench</span><span class="ha-compact-slide-title">Tissue spot selection</span></h1>
                 <div class="atlas-legend" aria-label="Spot legend">
                   <span><i class="histagent-candidate"></i>Candidate spot</span>
                   <span><i class="top-ranked"></i>Selected spot</span>

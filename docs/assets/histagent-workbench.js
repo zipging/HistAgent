@@ -205,11 +205,6 @@ const mobileGenerate = document.querySelector("#histagent-mobile-generate");
 const resultsPane = document.querySelector("#histagent-results");
 const conversationTitle = document.querySelector("#histagent-conversation-title");
 const imageSettings = document.querySelector("#histagent-settings");
-const mobileLayout = window.matchMedia?.("(max-width: 760px)");
-if (mobileLayout) {
-  imageSettings.open = !mobileLayout.matches;
-  mobileLayout.addEventListener("change", ({ matches }) => { imageSettings.open = !matches; });
-}
 document.querySelector("#histagent-open-settings").addEventListener("click", () => {
   imageSettings.open = true;
   imageSettings.querySelector("summary").focus();

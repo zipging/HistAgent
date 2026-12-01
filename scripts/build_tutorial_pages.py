@@ -15,7 +15,7 @@ NOTEBOOK_DIR = ROOT / "docs" / "notebooks"
 TUTORIAL_DIR = ROOT / "docs" / "tutorials"
 ASSET_VERSION = "20260816academic1"
 DESIGN_VERSION = "20261114-figure2-logo1"
-PRODUCT_VERSION = "20261114unified1"
+PRODUCT_VERSION = "20261201read"
 
 
 @dataclass(frozen=True)
@@ -58,7 +58,7 @@ def build_header() -> BeautifulSoup:
 
 def build_sidebar(current: Tutorial, headings: list[tuple[str, str]]) -> BeautifulSoup:
     groups = [
-        '<div class="nb-nav-group"><a class="nb-nav-chapter" href="/tutorials/"><span class="nb-nav-number">00</span><span><strong>Overview</strong><small>Choose a tutorial</small></span></a></div>'
+        '<div class="nb-nav-group"><a class="nb-nav-chapter" href="/tutorials/"><span class="nb-nav-number">00</span><span><strong>Overview</strong></span></a></div>'
     ]
     for tutorial in TUTORIALS:
         current_attr = ' aria-current="page"' if tutorial == current else ""
@@ -68,13 +68,12 @@ def build_sidebar(current: Tutorial, headings: list[tuple[str, str]]) -> Beautif
             subnav = f'<nav class="nb-subnav" aria-label="{tutorial.title} sections">{links}</nav>'
         groups.append(
             f'<div class="nb-nav-group"><a class="nb-nav-chapter" href="/tutorials/{tutorial.slug}/"{current_attr}>'
-            f'<span class="nb-nav-number">{tutorial.number}</span><span><strong>{tutorial.title}</strong><small>{tutorial.summary}</small></span></a>{subnav}</div>'
+            f'<span class="nb-nav-number">{tutorial.number}</span><span><strong>{tutorial.title}</strong></span></a>{subnav}</div>'
         )
     return fragment(
         '<aside class="nb-sidebar" aria-label="Tutorial directory">'
-        '<div class="nb-sidebar-heading"><span class="nb-sidebar-kicker">HistAgent</span><h2>Tutorials</h2><p>Five executable tutorials with code and outputs.</p></div>'
+        '<div class="nb-sidebar-heading"><span class="nb-sidebar-kicker">HistAgent</span><h2>Tutorials</h2></div>'
         f'<nav class="nb-tutorial-nav">{"".join(groups)}</nav>'
-        '<div class="nb-sidebar-note"><strong>Downloadable notebooks</strong><span>Use the link at the top of each tutorial page.</span></div>'
         '</aside>'
     )
 
@@ -113,7 +112,7 @@ def render_tutorial(tutorial: Tutorial) -> None:
         f'<link rel="stylesheet" href="/assets/notebook.css?v={ASSET_VERSION}">',
         f'<link rel="stylesheet" href="/assets/design-system.css?v={DESIGN_VERSION}">',
         f'<link rel="stylesheet" href="/assets/editorial.css?v={DESIGN_VERSION}">',
-        f'<link rel="stylesheet" href="/assets/product-shell.css?v=20261126brand">',
+        f'<link rel="stylesheet" href="/assets/product-shell.css?v=20261201reading">',
         f'<link rel="stylesheet" href="/assets/tutorial-product.css?v={PRODUCT_VERSION}">',
     ):
         append_fragment(head, fragment(markup))
@@ -142,6 +141,11 @@ def render_tutorial(tutorial: Tutorial) -> None:
         f'<a class="nb-download" href="/notebooks/{tutorial.notebook}" download>Download .ipynb</a></div>'
     )
     append_fragment(body, toolbar)
+    mobile_sections = "".join(f'<a href="#{anchor}">{label}</a>' for anchor, label in headings)
+    append_fragment(page, fragment(
+        f'<details class="nb-mobile-chapters"><summary>Contents</summary>'
+        f'<nav class="nb-subnav" aria-label="{tutorial.title} sections">{mobile_sections}</nav></details>'
+    ))
     page.append(notebook_main)
     workspace.append(page)
     body.append(workspace)
