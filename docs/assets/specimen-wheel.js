@@ -13,6 +13,8 @@ function draw() {
   slides.forEach((slide, i) => {
     const phase = angle + i * 2 * Math.PI / slides.length;
     const side = Math.sin(phase);
+    // Composite each mount as one surface so intersecting image edges never splice.
+    slide.style.setProperty("--depth", Math.round((Math.cos(phase) + 1) * 10000));
     slide.style.setProperty("--x", side * .375);
     slide.style.setProperty("--z", Math.cos(phase) * .375);
     slide.style.setProperty("--yaw", `${side * 61}deg`);

@@ -20,10 +20,10 @@
 .plate-actions .plate-primary:hover { background:#113b2c; }
 .plate-actions a:not(.plate-primary):hover { text-decoration:underline; }
 .plate-object { container-type:inline-size; margin:0; min-width:0; }
-.plate-stage { position:relative; height:60cqw; perspective:155cqw; perspective-origin:50% 45%; }
-.plate-world { position:absolute; inset:0; transform-style:preserve-3d; transform:rotateZ(-10deg) rotateX(-25deg); }
-.specimen-wheel { position:absolute; inset:0; transform-style:preserve-3d; margin:0; padding:0; list-style:none; }
-.specimen-wheel li { position:absolute; left:50%; top:50%; width:11.8cqw; height:14.2cqw; transform:translate(-50%,-50%) translate3d(calc(var(--x)*100cqw),0,calc(var(--z)*100cqw)) rotateY(var(--yaw)); border:1px solid #bdbcb6; border-radius:2px; background:linear-gradient(130deg,#fdfdf9,#e3e4de); box-shadow:1px 1px 0 #c7cbc2,2px 3px 6px #36352a21; }
+.plate-stage { position:relative; height:60cqw; }
+.plate-world { position:absolute; inset:0; }
+.specimen-wheel { position:absolute; inset:0; margin:0; padding:0; list-style:none; }
+.specimen-wheel li { position:absolute; left:50%; top:50%; width:11.8cqw; height:14.2cqw; z-index:var(--depth); transform:translate(-50%,-50%) perspective(155cqw) rotateZ(-10deg) rotateX(-25deg) translate3d(calc(var(--x)*100cqw),0,calc(var(--z)*100cqw)) rotateY(var(--yaw)); border:1px solid #bdbcb6; border-radius:2px; background:linear-gradient(130deg,#fdfdf9,#e3e4de); box-shadow:1px 1px 0 #c7cbc2,2px 3px 6px #36352a21; }
 .specimen-wheel img { display:block; width:calc(100% - 5px); height:80%; object-fit:cover; margin:2px auto 0; }
 .specimen-wheel li span { display:block; position:absolute; left:8%; bottom:4%; font:500 clamp(5px,.81cqw,9px)/1 var(--mono); letter-spacing:.055em; color:#546055; }
 .plate-caption { display:flex; justify-content:space-between; gap:6px; align-items:center; min-height:38px; border-top:1px solid var(--rule); color:var(--quiet); font:11px/1.4 var(--mono); }
