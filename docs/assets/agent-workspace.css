@@ -13,7 +13,7 @@
 .histagent-page .histagent-generate:hover { background: #153d2e; }
 .histagent-page .histagent-generate:disabled { cursor: not-allowed; }
 .histagent-page .histagent-workspace { grid-template-columns: var(--ha-rail-width) minmax(0,1fr) 410px; height: calc(100dvh - 123px); min-height: 620px; overflow: hidden; }
-.histagent-page .histagent-controls { display: block; padding: 24px 18px; min-height: 0; overflow-y: auto; border-right: 1px solid var(--ha-line); background: #f6f6f1; scrollbar-width: thin; }
+.histagent-page .histagent-controls { display: block; padding: 24px 18px; min-height: 0; overflow-y: auto; border-right: 1px solid var(--ha-line); background: #fff; scrollbar-width: thin; }
 .histagent-page .atlas-panel-heading { padding: 0 0 19px; }
 .histagent-page .atlas-panel-heading p { font-size: 16px; font-weight: 500; }
 .ha-panel-caption { display: block; margin-top: 4px; color: #58665d; font-size: 14px; line-height: 1.5; }
@@ -44,7 +44,7 @@
 .histagent-page .histagent-crop-pair figure { border-color: #e2e5eb; border-radius: 4px; }
 .histagent-page .histagent-crop-pair figcaption { padding: 6px 0; color: #697381; font-size: 14px; }
 .histagent-page .histagent-selected-spot p { margin-top: 12px; color: #58665d; font: 14px/1.7 var(--mono); }
-.histagent-page .histagent-tissue-panel { min-width: 0; min-height: 0; padding: 23px 24px 17px; display: grid; grid-template-rows: auto minmax(0,1fr) auto auto; align-content: stretch; overflow: hidden; background: #edeee8; }
+.histagent-page .histagent-tissue-panel { min-width: 0; min-height: 0; padding: 23px 24px 17px; display: grid; grid-template-rows: auto minmax(0,1fr) auto auto; align-content: stretch; overflow: hidden; background: #fff; }
 .histagent-page .histagent-tissue-header { min-height: 67px; gap: 16px; align-items: flex-start; }
 .histagent-page .histagent-tissue-header h2 { color: #344438; font-size: 15px; font-weight: 500; }
 .histagent-page .histagent-tissue-header > span { max-width: 120px; color: #58665d; font: 14px/1.6 var(--mono); }
@@ -221,8 +221,8 @@
 }
 .histagent-page .ha-workspace-heading { gap: 12px; }
 .histagent-page .ha-workspace-heading > span { font: 14px/1.4 var(--mono); color: #657268; }
-.histagent-page .ha-workspace-heading h1 { font: 400 clamp(18px, 1.65vw, 26px)/1.1 Georgia, serif; letter-spacing: -.035em; }
-.histagent-page .atlas-map-header h2 { color: #25362a; font: 400 clamp(21px, 1.55vw, 26px)/1.15 Georgia, serif; letter-spacing: -.035em; }
+.histagent-page .ha-workspace-heading h1 { font: 400 clamp(18px, 1.65vw, 26px)/1.1 var(--ha-title-face); letter-spacing: -.035em; }
+.histagent-page .atlas-map-header h2 { color: #25362a; font: 400 clamp(21px, 1.55vw, 26px)/1.15 var(--ha-title-face); letter-spacing: -.035em; }
 .histagent-page .atlas-panel-heading p { color: #29382f; font-size: 15px; font-weight: 600; }
 .histagent-page .atlas-panel-heading .ha-panel-caption { color: #536359; }
 @media (max-width: 760px) {
@@ -232,7 +232,7 @@
 
 .histagent-page .histagent-selection-summary { border-top: 1px solid #c5cec2; padding-top: 12px; }
 .histagent-page .histagent-selection-summary #histagent-selection-badge { color: #204e38; }
-.histagent-page .ha-chat-welcome h3 { font: 400 clamp(24px, 1.9vw, 31px)/1.16 Georgia, serif; letter-spacing: -.035em; }
+.histagent-page .ha-chat-welcome h3 { font: 400 clamp(24px, 1.9vw, 31px)/1.16 var(--ha-title-face); letter-spacing: -.035em; }
 .histagent-page .ha-chat-welcome p { margin-top: 12px; }
 .histagent-page .histagent-controls > details > a { color: #255640; display: inline-block; margin-bottom: 12px; font-size: 15px; }
 .histagent-page .histagent-generate:disabled { opacity: .57; }
@@ -242,7 +242,7 @@
 
 /* The slide is the primary work surface. Keep setup in a native disclosure. */
 .histagent-page .histagent-product-bar { grid-template-columns: minmax(0,1fr) auto; }
-.histagent-page .ha-workspace-heading h1 { font: 500 clamp(22px,2.1vw,32px)/1.15 Georgia,serif; }
+.histagent-page .ha-workspace-heading h1 { font: 500 clamp(22px,2.1vw,32px)/1.15 var(--ha-title-face); }
 .histagent-page .histagent-generate { min-height:44px; }
 .histagent-page :is(.atlas-field select,.histagent-unit-input input,.atlas-chat-form textarea) { font-size:16px; }
 .histagent-page .ha-map-meta { min-width:0; }
@@ -283,7 +283,7 @@
   }
   .histagent-page .histagent-tissue-stage { height:min(73dvh,84vw); }
 }
-.histagent-page #tissue-map-title { margin:0; font:500 clamp(24px,2vw,32px)/1.15 Georgia,serif; letter-spacing:-.035em; color:#25362a; }
+.histagent-page #tissue-map-title { margin:0; font:500 clamp(24px,2vw,32px)/1.15 var(--ha-title-face); letter-spacing:-.035em; color:#25362a; }
 .histagent-page .ha-compact-slide-title { display:none; }
 @media(min-width:761px) {
   .histagent-page .histagent-product-bar { display:none; }
@@ -291,6 +291,6 @@
 @media(max-width:760px) {
   .histagent-page .ha-desktop-slide-title { display:none; }
   .histagent-page .ha-compact-slide-title { display:inline; }
-  .histagent-page .ha-workspace-heading strong { font:500 20px/1.15 Georgia,serif; }
+  .histagent-page .ha-workspace-heading strong { font:500 20px/1.15 var(--ha-title-face); }
   .histagent-page #tissue-map-title { font-size:22px; }
 }

@@ -1,6 +1,6 @@
 /* The reading workspace uses the same frame and rail as the live tools. */
-.ha-tutorials .nb-workspace { --nb-sidebar: #f6f6f1; --nb-paper: #fff; --nb-ink: #242830; --nb-text: #3c4b41; --nb-muted: #59675e; --nb-line: #d9ddd3; --nb-green: #205542; --nb-green-dark: #173f31; --nb-green-soft: #e7efe9; display: grid; grid-template-columns: var(--ha-rail-width) minmax(0,1fr); width: 100%; max-width: none; min-height: calc(100dvh - 123px); margin: 0; }
-.ha-tutorials .nb-sidebar { position: sticky; top: calc(var(--ha-header-height) + var(--ha-toolbar-height)); align-self: start; height: calc(100dvh - var(--ha-header-height) - var(--ha-toolbar-height)); padding: 24px 12px; border-right: 1px solid var(--ha-line); background: #f6f6f1; scrollbar-width: thin; }
+.ha-tutorials .nb-workspace { --nb-sidebar: #fff; --nb-paper: #fff; --nb-ink: #242830; --nb-text: #3c4b41; --nb-muted: #59675e; --nb-line: #d9ddd3; --nb-green: #205542; --nb-green-dark: #173f31; --nb-green-soft: #e7efe9; display: grid; grid-template-columns: var(--ha-rail-width) minmax(0,1fr); width: 100%; max-width: none; min-height: calc(100dvh - 123px); margin: 0; }
+.ha-tutorials .nb-sidebar { position: sticky; top: calc(var(--ha-header-height) + var(--ha-toolbar-height)); align-self: start; height: calc(100dvh - var(--ha-header-height) - var(--ha-toolbar-height)); padding: 24px 12px; border-right: 1px solid var(--ha-line); background: #fff; scrollbar-width: thin; }
 .ha-tutorials .nb-sidebar-heading { padding: 0 8px 18px; }
 .ha-tutorials .nb-sidebar-kicker { display: none; }
 .ha-tutorials .nb-sidebar-heading h2 { margin: 0 0 7px; color: #29362d; font: 500 13px/1.5 var(--sans); letter-spacing: 0; }
@@ -89,7 +89,7 @@
 .ha-tutorials .nb-overview-hero h1,
 .ha-tutorials .nb-page :is(.jp-MarkdownOutput,.text_cell_render) h1 {
   color: #203126;
-  font: 400 clamp(36px, 4.1vw, 64px)/1.02 Georgia, serif;
+  font: 400 clamp(36px, 4.1vw, 64px)/1.02 var(--ha-title-face);
   letter-spacing: -.045em;
   max-width: 24ch;
 }
@@ -97,7 +97,7 @@
 .ha-tutorials .nb-overview-hero .lede { max-width: 62ch; }
 .ha-tutorials .nb-overview-section h2,
 .ha-tutorials .nb-page :is(.jp-MarkdownOutput,.text_cell_render) h2 {
-  font: 400 clamp(25px, 2.1vw, 34px)/1.18 Georgia, serif;
+  font: 400 clamp(25px, 2.1vw, 34px)/1.18 var(--ha-title-face);
   color: #25392b; letter-spacing: -.035em;
 }
 .ha-tutorials .nb-overview-row:hover h3 { color: #205542; text-decoration: underline; text-underline-offset: 4px; }
