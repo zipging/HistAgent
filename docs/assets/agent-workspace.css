@@ -3,68 +3,68 @@
 .histagent-page .histagent-product { border: 0; border-radius: 0; min-height: 0; overflow: clip; }
 .histagent-page .histagent-product-bar { min-height: 62px; padding: 10px 24px; grid-template-columns: 1fr auto 1fr; gap: 24px; border-color: var(--ha-line); }
 .histagent-page .histagent-steps { gap: 24px; grid-row: auto; grid-column: auto; }
-.histagent-page .histagent-steps li { gap: 7px; color: #67717f; font-size: 12px; }
+.histagent-page .histagent-steps li { gap: 7px; color: #58665d; font-size: 12px; }
 .histagent-page .histagent-steps li:not(:last-child)::after { display: none; }
-.histagent-page .histagent-steps span { width: 19px; height: 19px; flex-basis: 19px; border: 1px solid #e1e4e9; border-radius: 50%; background: #fff; color: #67717f; font: 11px var(--mono); }
-.histagent-page .histagent-steps li.complete span { border-color: #d8deed; background: #f1f4fa; color: #6a7a9a; }
-.histagent-page .histagent-steps li.active span { border-color: #d8e0f6; background: var(--ha-soft); color: var(--ha-plum); }
+.histagent-page .histagent-steps span { width: 19px; height: 19px; flex-basis: 19px; border: 1px solid #e1e4e9; border-radius: 50%; background: #fff; color: #58665d; font: 11px var(--mono); }
+.histagent-page .histagent-steps li.complete span { border-color: #c9d5cb; background: #e6eee7; color: #4a6454; }
+.histagent-page .histagent-steps li.active span { border-color: #b6cabc; background: var(--ha-soft); color: var(--ha-plum); }
 .histagent-page .histagent-steps li.active strong { color: #444b58; font-weight: 500; }
-.histagent-page .histagent-generate { justify-self: end; min-height: 36px; min-width: 160px; padding: 8px 14px; border: 1px solid #3154ba; border-radius: 7px; background: var(--ha-plum); font-size: 12px; font-weight: 500; box-shadow: 0 1px 2px #18254210; }
-.histagent-page .histagent-generate:hover { background: #2c50bb; }
+.histagent-page .histagent-generate { justify-self: end; min-height: 36px; min-width: 160px; padding: 8px 14px; border: 1px solid #205542; border-radius: 4px; background: var(--ha-plum); font-size: 12px; font-weight: 500; box-shadow: 0 1px 2px #18254210; }
+.histagent-page .histagent-generate:hover { background: #153d2e; }
 .histagent-page .histagent-generate:disabled { cursor: not-allowed; }
 .histagent-page .histagent-workspace { grid-template-columns: var(--ha-rail-width) minmax(0,1fr) 410px; height: calc(100dvh - 123px); min-height: 620px; overflow: hidden; }
-.histagent-page .histagent-controls { display: block; padding: 24px 18px; min-height: 0; overflow-y: auto; border-right: 1px solid var(--ha-line); background: #f8f9fb; scrollbar-width: thin; }
+.histagent-page .histagent-controls { display: block; padding: 24px 18px; min-height: 0; overflow-y: auto; border-right: 1px solid var(--ha-line); background: #f6f6f1; scrollbar-width: thin; }
 .histagent-page .atlas-panel-heading { padding: 0 0 19px; }
 .histagent-page .atlas-panel-heading p { font-size: 13px; font-weight: 500; }
-.ha-panel-caption { display: block; margin-top: 4px; color: #67717f; font-size: 11px; line-height: 1.5; }
-.histagent-page .histagent-upload { min-height: 76px; padding: 12px; gap: 10px; border: 1px dashed #ccd2dc; border-radius: 8px; background: #fff; }
+.ha-panel-caption { display: block; margin-top: 4px; color: #58665d; font-size: 11px; line-height: 1.5; }
+.histagent-page .histagent-upload { min-height: 76px; padding: 12px; gap: 10px; border: 1px dashed #ccd2dc; border-radius: 4px; background: #fff; }
 .histagent-page .histagent-upload:hover { border-color: #98a8cc; background: #fcfdff; }
 .histagent-page .histagent-upload[data-dragging=true] { border-color: var(--ha-plum); background: var(--ha-soft); }
 .histagent-page .histagent-upload-icon { width: 26px; height: 28px; flex-basis: 26px; color: #68768e; }
 .histagent-upload-icon svg { width: 24px; height: 24px; }
 .histagent-page .histagent-upload strong { font-size: 12px; font-weight: 500; }
-.histagent-page .histagent-upload small { font-size: 11px; color: #67717f; }
+.histagent-page .histagent-upload small { font-size: 11px; color: #58665d; }
 .histagent-page .histagent-example-button { margin: 0 0 26px; padding: 7px 0; min-height: 32px; border: 0; border-radius: 4px; color: #697381; background: transparent; font-size: 11px; text-align: left; }
 .histagent-page .histagent-example-button:hover { color: var(--ha-plum); background: transparent; }
 .histagent-page .atlas-field { margin-bottom: 15px; gap: 6px; }
 .histagent-page .atlas-label { font-size: 11px; color: #697381; }
-.histagent-page .atlas-field select { height: 37px; min-height: 37px; border-color: #e0e3e9; border-radius: 6px; padding-left: 10px; color: #424956; font-size: 12px; box-shadow: 0 1px 2px #1f293705; }
+.histagent-page .atlas-field select { height: 37px; min-height: 37px; border-color: #cfd5cd; border-radius: 6px; padding-left: 10px; color: #424956; font-size: 12px; box-shadow: 0 1px 2px #1f293705; }
 .histagent-page .histagent-parameter-grid { margin-top: 20px; gap: 9px; }
 .histagent-page .histagent-parameter-grid > label > span:first-child,
 .histagent-page .histagent-parameter-grid > div > span { color: #697381; font-size: 11px; }
-.histagent-page .histagent-unit-input { min-height: 34px; border-color: #e0e3e9; border-radius: 6px; }
+.histagent-page .histagent-unit-input { min-height: 34px; border-color: #cfd5cd; border-radius: 6px; }
 .histagent-page .histagent-unit-input input { padding: 7px; font-size: 11px; }
-.histagent-page .histagent-unit-input small { color: #67717f; font-size: 11px; }
+.histagent-page .histagent-unit-input small { color: #58665d; font-size: 11px; }
 .histagent-page .histagent-parameter-grid > div > strong { min-height: 34px; padding: 8px 4px; border-color: #e4e7ed; border-radius: 6px; background: #f0f2f5; color: #69717e; font: 11px var(--mono); }
 .histagent-page .histagent-selected-spot { margin-top: 25px; padding-top: 21px; border-color: #e4e7ed; }
 .histagent-page .histagent-control-heading { display: grid; gap: 6px; margin-bottom: 13px; }
 .histagent-page .histagent-control-heading span { font-size: 12px; font-weight: 500; }
-.histagent-page .histagent-control-heading b { font: 11px/1.6 var(--mono); color: #67717f; }
+.histagent-page .histagent-control-heading b { font: 11px/1.6 var(--mono); color: #58665d; }
 .histagent-page .histagent-crop-pair { gap: 10px; }
-.histagent-page .histagent-crop-pair figure { border-color: #e2e5eb; border-radius: 7px; }
+.histagent-page .histagent-crop-pair figure { border-color: #e2e5eb; border-radius: 4px; }
 .histagent-page .histagent-crop-pair figcaption { padding: 6px 0; color: #697381; font-size: 11px; }
-.histagent-page .histagent-selected-spot p { margin-top: 12px; color: #67717f; font: 11px/1.7 var(--mono); }
-.histagent-page .histagent-tissue-panel { min-width: 0; min-height: 0; padding: 23px 24px 17px; display: grid; grid-template-rows: auto minmax(0,1fr) auto auto; align-content: stretch; overflow: hidden; background: #f2f3f6; }
+.histagent-page .histagent-selected-spot p { margin-top: 12px; color: #58665d; font: 11px/1.7 var(--mono); }
+.histagent-page .histagent-tissue-panel { min-width: 0; min-height: 0; padding: 23px 24px 17px; display: grid; grid-template-rows: auto minmax(0,1fr) auto auto; align-content: stretch; overflow: hidden; background: #edeee8; }
 .histagent-page .histagent-tissue-header { min-height: 67px; gap: 16px; align-items: flex-start; }
-.histagent-page .histagent-tissue-header h2 { color: #5c6471; font-size: 12px; font-weight: 500; }
-.histagent-page .histagent-tissue-header > span { max-width: 120px; color: #67717f; font: 11px/1.6 var(--mono); }
+.histagent-page .histagent-tissue-header h2 { color: #344438; font-size: 12px; font-weight: 500; }
+.histagent-page .histagent-tissue-header > span { max-width: 120px; color: #58665d; font: 11px/1.6 var(--mono); }
 .histagent-page .atlas-legend { gap: 13px; margin-top: 9px; }
-.histagent-page .atlas-legend span { gap: 5px; color: #67717f; font-size: 11px; }
+.histagent-page .atlas-legend span { gap: 5px; color: #58665d; font-size: 11px; }
 .histagent-page .atlas-legend i { width: 6px; height: 6px; }
-.histagent-page .histagent-tissue-stage { width: 100%; height: 100%; min-height: 0; aspect-ratio: auto; border: 1px solid #e0e3e9; border-radius: 10px; background: #fff; box-shadow: 0 2px 5px #24304904, 0 12px 36px #24304903; }
+.histagent-page .histagent-tissue-stage { width: 100%; height: 100%; min-height: 0; aspect-ratio: auto; border: 1px solid #cfd5cd; border-radius: 5px; background: #fff; box-shadow: 0 2px 5px #24304904, 0 12px 36px #24304903; }
 .histagent-page .histagent-map-tools { top: 14px; right: 14px; left: auto; display: grid; gap: 5px; }
 .histagent-page .histagent-map-tools button { width: 32px; height: 32px; min-height: 32px; border: 1px solid #e1e4ea; border-radius: 6px; color: #69717d; background: #fffffff5; box-shadow: 0 1px 3px #232b3b06; font-size: 17px; font-weight: 400; }
 .histagent-map-tools svg { width: 17px; height: 17px; pointer-events: none; }
 .histagent-page .histagent-map-tools button:hover { color: var(--ha-plum); border-color: #b5c3e6; }
 .histagent-page .histagent-map-tools button:focus-visible { outline: 2px solid var(--ha-plum); outline-offset: 3px; }
-.histagent-page .atlas-scale { right: 14px; bottom: 14px; border: 1px solid #eaecf0; border-radius: 4px; color: #67717f; font-size: 11px; }
+.histagent-page .atlas-scale { right: 14px; bottom: 14px; border: 1px solid #eaecf0; border-radius: 4px; color: #58665d; font-size: 11px; }
 .histagent-page .atlas-scale span { border-color: #848d99; width: 28px; }
 .histagent-page .histagent-selection-summary { margin-top: 16px; gap: 12px; align-items: center; }
 .histagent-page .histagent-selection-summary strong { color: #596270; font-size: 11px; font-weight: 500; }
-.histagent-page .histagent-selection-summary div > span { margin-top: 2px; color: #67717f; font: 11px/1.7 var(--mono); }
-.histagent-page #histagent-selection-badge { flex-shrink: 0; padding: 4px 7px; border-radius: 4px; background: #e9edf3; color: #677382; font-size: 11px; }
-.histagent-page #histagent-selection-badge.live { background: #e6ece8; color: #4f7059; }
-.histagent-page .histagent-run-status { min-height: 36px; margin: 12px 0 0; padding: 10px 0 0; border-color: #e2e5eb; color: #67717f; font-size: 11px; line-height: 1.5; }
+.histagent-page .histagent-selection-summary div > span { margin-top: 2px; color: #58665d; font: 11px/1.7 var(--mono); }
+.histagent-page #histagent-selection-badge { flex-shrink: 0; padding: 4px 7px; border-radius: 4px; background: #e9edf3; color: #4f5e55; font-size: 11px; }
+.histagent-page #histagent-selection-badge.live { background: #e6efe6; color: #265840; }
+.histagent-page .histagent-run-status { min-height: 36px; margin: 12px 0 0; padding: 10px 0 0; border-color: #e2e5eb; color: #58665d; font-size: 11px; line-height: 1.5; }
 .histagent-page .histagent-run-status[data-error=true] { color: #a44e42; }
 .histagent-page .histagent-results { display: grid; height: 100%; min-height: 0; min-width: 0; grid-template-columns: minmax(0,1fr); grid-template-rows: auto minmax(0,1fr); grid-column: auto; border-left: 1px solid var(--ha-line); border-top: 0; background: #fff; overflow: hidden; }
 .ha-evidence-panel { min-width: 0; border-bottom: 1px solid var(--ha-line); }
@@ -73,8 +73,8 @@
 .ha-evidence-panel > summary::-webkit-details-marker { display: none; }
 .ha-evidence-panel[open] > summary { position: sticky; top: 0; z-index: 2; border-bottom: 1px solid #f0f1f4; }
 .ha-evidence-label { display: flex; align-items: center; gap: 8px; color: #4e5765; font-weight: 500; }
-.ha-evidence-label svg { width: 18px; height: 18px; color: #67717f; }
-.ha-evidence-panel #histagent-evidence-badge { margin-left: auto; color: #67717f; font-size: 11px; }
+.ha-evidence-label svg { width: 18px; height: 18px; color: #58665d; }
+.ha-evidence-panel #histagent-evidence-badge { margin-left: auto; color: #58665d; font-size: 11px; }
 .ha-disclosure-chevron { width: 6px; height: 6px; margin: 0 2px 3px 5px; border-right: 1px solid #939aa5; border-bottom: 1px solid #939aa5; transform: rotate(45deg); }
 .ha-evidence-panel[open] .ha-disclosure-chevron { margin-bottom: -2px; transform: rotate(225deg); }
 .histagent-page .histagent-evidence-section { padding: 16px 21px 20px; overflow: visible; border: 0; }
@@ -82,51 +82,51 @@
 .histagent-page .histagent-evidence-section h2 { color: #697381; font-size: 11px; font-weight: 400; }
 .histagent-page #histagent-atlas-action { padding: 5px 8px; border: 1px solid #dce2f0; border-radius: 5px; color: #5d74a6; background: #fff; font-size: 11px; }
 .histagent-page .histagent-readout { padding-bottom: 15px; border-color: #edf0f4; }
-.histagent-page .histagent-evidence-heading strong { font-size: 11px; color: #67717f; }
-.histagent-page .histagent-evidence-heading span { font-size: 11px; color: #67717f; }
+.histagent-page .histagent-evidence-heading strong { font-size: 11px; color: #58665d; }
+.histagent-page .histagent-evidence-heading span { font-size: 11px; color: #58665d; }
 .histagent-page .histagent-gene-list { gap: 5px; }
-.histagent-page .histagent-gene-list li { padding: 5px 7px; border: 1px solid #e7ebf2; border-radius: 4px; background: #f6f8fc; color: #5a6d91; font-size: 11px; }
-.histagent-page .histagent-gene-list li::before { color: #67717f; font-size: 8px; }
+.histagent-page .histagent-gene-list li { padding: 5px 7px; border: 1px solid #d7e2da; border-radius: 4px; background: #eef3ee; color: #2c5845; font-size: 11px; }
+.histagent-page .histagent-gene-list li::before { color: #58665d; font-size: 8px; }
 .histagent-page .histagent-evidence-fields { margin-top: 0; }
 .histagent-page .histagent-evidence-fields article { padding: 13px 0; border-color: #edf0f4; }
-.histagent-page .histagent-evidence-fields span { margin-bottom: 5px; color: #67717f; font-family: var(--sans); font-size: 11px; font-weight: 400; letter-spacing: 0; text-transform: none; }
+.histagent-page .histagent-evidence-fields span { margin-bottom: 5px; color: #58665d; font-family: var(--sans); font-size: 11px; font-weight: 400; letter-spacing: 0; text-transform: none; }
 .histagent-page .histagent-evidence-fields strong { color: #5e6877; font-size: 12px; font-weight: 400; }
-.histagent-page .histagent-evidence-fields p { color: #67717f; font-size: 11px; }
-.histagent-page .histagent-evidence-empty { min-height: 80px; padding: 20px; border-radius: 6px; background: #f8f9fb; color: #67717f; font-size: 12px; }
+.histagent-page .histagent-evidence-fields p { color: #58665d; font-size: 11px; }
+.histagent-page .histagent-evidence-empty { min-height: 80px; padding: 20px; border-radius: 6px; background: #f6f6f1; color: #58665d; font-size: 12px; }
 .histagent-page .histagent-chat-section { min-height: 0; padding: 22px 21px 18px; overflow: hidden; grid-template-rows: auto minmax(0,1fr) auto auto; }
 .histagent-page .histagent-chat-section > .atlas-results-header { margin-bottom: 24px; gap: 10px; align-items: baseline; }
 .histagent-page .histagent-chat-section h2 { font-size: 14px; font-weight: 500; letter-spacing: -.2px; }
-.histagent-page .histagent-chat-section .ha-conversation-context { padding: 0; border: 0; background: transparent; color: #67717f; font-family: var(--sans); font-size: 11px; }
+.histagent-page .histagent-chat-section .ha-conversation-context { padding: 0; border: 0; background: transparent; color: #58665d; font-family: var(--sans); font-size: 11px; }
 .histagent-page .atlas-chat { display: flex; flex-direction: column; min-height: 0; max-height: none; padding: 0 4px 0 0; overflow-y: auto; scrollbar-width: thin; }
 .ha-chat-welcome { margin: auto 0; padding: 32px 20px 46px; text-align: center; }
 .ha-chat-welcome img { display: block; width: 48px; height: 48px; object-fit: contain; margin: 0 auto 18px; }
 .ha-chat-welcome h3 { margin: 0 0 10px; color: #404958; font-size: 20px; font-weight: 450; line-height: 1.35; letter-spacing: -.5px; }
-.ha-chat-welcome p { max-width: 270px; margin: 0 auto; color: #67717f; font-size: 13px; line-height: 1.75; }
+.ha-chat-welcome p { max-width: 270px; margin: 0 auto; color: #58665d; font-size: 13px; line-height: 1.75; }
 .histagent-page .atlas-message { flex: 0 0 auto; margin-bottom: 25px; min-width: 0; }
-.histagent-page .atlas-message > span { display: flex; align-items: center; gap: 6px; margin: 0 0 9px; color: #67717f; font-family: var(--sans); font-size: 11px; font-weight: 400; letter-spacing: 0; }
+.histagent-page .atlas-message > span { display: flex; align-items: center; gap: 6px; margin: 0 0 9px; color: #58665d; font-family: var(--sans); font-size: 11px; font-weight: 400; letter-spacing: 0; }
 .histagent-page .atlas-message.assistant > span::before { width: 20px; height: 20px; background: url('/assets/histagent-figure2-logo.png') center / contain no-repeat; content: ''; }
-.histagent-page .atlas-message p { max-width: 100%; padding: 0; border: 0; border-radius: 0; background: transparent; color: #4d5767; font-size: 14px; line-height: 1.8; overflow-wrap: anywhere; }
-.histagent-page .atlas-message.user p { max-width: 94%; padding: 12px 15px; border-radius: 10px; background: #f2f4f7; color: #566171; }
-.histagent-page .atlas-message.error p { padding: 12px 14px; border: 1px solid #eedfd8; border-radius: 7px; background: #fbf6f3; color: #855f4b; }
+.histagent-page .atlas-message p { max-width: 100%; padding: 0; border: 0; border-radius: 0; background: transparent; color: #3c4b41; font-size: 14px; line-height: 1.8; overflow-wrap: anywhere; }
+.histagent-page .atlas-message.user p { max-width: 94%; padding: 12px 15px; border-radius: 5px; background: #f2f4f7; color: #566171; }
+.histagent-page .atlas-message.error p { padding: 12px 14px; border: 1px solid #eedfd8; border-radius: 4px; background: #fbf6f3; color: #855f4b; }
 .histagent-page .histagent-chat-retry { margin-top: 10px; padding: 6px 10px; border-color: #d5ddeb; border-radius: 5px; font-size: 11px; }
 .histagent-page .ha-chat-prompts { margin: 10px 0 8px; }
-.histagent-page .ha-chat-prompts summary { padding: 5px 0; color: #67717f; font-size: 11px; }
+.histagent-page .ha-chat-prompts summary { padding: 5px 0; color: #58665d; font-size: 11px; }
 .histagent-page .histagent-suggestions { padding: 7px 0 5px; gap: 7px; }
-.histagent-page .histagent-suggestions button { padding: 7px 9px; border-color: #e5e8ee; border-radius: 6px; background: #fff; color: #67717f; font-size: 11px; }
+.histagent-page .histagent-suggestions button { padding: 7px 9px; border-color: #e5e8ee; border-radius: 6px; background: #fff; color: #58665d; font-size: 11px; }
 .histagent-page .histagent-suggestions button:hover { border-color: #b5c3e6; color: var(--ha-plum); }
 .histagent-page .atlas-chat-form { position: relative; display: block; margin: 0; padding: 0; border: 1px solid #dce1e9; border-radius: 11px; background: #fff; box-shadow: 0 2px 5px #24304905; }
-.histagent-page .atlas-chat-form:focus-within { border-color: #91a6dd; box-shadow: 0 0 0 3px #375dce0b; }
+.histagent-page .atlas-chat-form:focus-within { border-color: #91a6dd; box-shadow: 0 0 0 3px #2055420b; }
 .histagent-page .atlas-chat-form:has(textarea:disabled) { border-color: #e7eaf0; background: #f9fafb; box-shadow: none; }
-.histagent-page .atlas-chat-form textarea { display: block; min-height: 110px; max-height: 180px; padding: 14px 15px 45px; border: 0; border-radius: 11px; background: transparent; color: #505b6c; font-size: 13px; line-height: 1.6; resize: vertical; box-shadow: none; }
+.histagent-page .atlas-chat-form textarea { display: block; min-height: 110px; max-height: 180px; padding: 14px 15px 45px; border: 0; border-radius: 11px; background: transparent; color: #37453c; font-size: 13px; line-height: 1.6; resize: vertical; box-shadow: none; }
 .histagent-page .atlas-chat-form textarea:focus { box-shadow: none; }
 .histagent-page .atlas-chat-form textarea::placeholder { color: #99a2b0; }
 .histagent-page .atlas-chat-form textarea:disabled { background: transparent; color: #9da6b4; opacity: 1; }
-.histagent-page .atlas-chat-form button { position: absolute; bottom: 10px; right: 10px; width: 30px; height: 30px; border-radius: 7px; background: #303a4a; font-size: 18px; }
+.histagent-page .atlas-chat-form button { position: absolute; bottom: 10px; right: 10px; width: 30px; height: 30px; border-radius: 4px; background: #303a4a; font-size: 18px; }
 .histagent-page .atlas-chat-form button:disabled { opacity: 1; background: #e6e9ef; color: #a1a9b5; cursor: not-allowed; }
 .histagent-page .histagent-stage-loading { border-radius: 9px; background: #ffffffed; }
 .histagent-page .histagent-stage-loading > span { width: 26px; height: 26px; border-width: 2px; border-color: #e4e9f4; border-top-color: var(--ha-plum); }
 .histagent-page .histagent-stage-loading strong { font-size: 14px; font-weight: 500; }
-.histagent-page .histagent-stage-loading small { color: #67717f; font-size: 12px; }
+.histagent-page .histagent-stage-loading small { color: #58665d; font-size: 12px; }
 @media (min-width: 1550px) {
   .histagent-page .histagent-workspace { grid-template-columns: var(--ha-rail-width) minmax(0,1fr) 450px; }
   .histagent-page .histagent-controls { padding: 28px 22px; }
@@ -190,17 +190,17 @@
 .histagent-page #histagent-selection-badge { display: block; padding: 0; border: 0; background: none; color: #263528; font-size: 15px; font-weight: 600; }
 .histagent-selection-summary > div { min-width: 0; }
 .histagent-page #histagent-image-name { font-family: var(--sans); line-height: 1.4; }
-.ha-map-meta #histagent-spot-count { font: 11px/1.5 var(--mono); color: #67717f; }
+.ha-map-meta #histagent-spot-count { font: 11px/1.5 var(--mono); color: #58665d; }
 .ha-map-meta { text-align: right; display: grid; gap: 4px; justify-items: end; }
-.histagent-page .ha-chat-welcome .histagent-generate { min-width: 0; background: transparent; border-color: #d3dbe9; color: #304f94; box-shadow: none; }
-.histagent-page .ha-chat-welcome .histagent-generate:hover { background: #f1f4fb; }
+.histagent-page .ha-chat-welcome .histagent-generate { min-width: 0; background: transparent; border-color: #b6c8b9; color: #285942; box-shadow: none; }
+.histagent-page .ha-chat-welcome .histagent-generate:hover { background: #eaf0e9; }
 .histagent-results[data-ready=false] :is(.ha-evidence-panel,.atlas-chat-form,.ha-chat-prompts) { display: none; }
 .histagent-page .histagent-results[data-ready=false] { grid-template-rows: minmax(0,1fr); }
 .histagent-page .histagent-results[data-ready=true] #histagent-evidence-badge { font: 600 15px var(--sans); color: #263528; }
 .histagent-page .histagent-results[data-ready=true] #histagent-conversation-title { font-size: 18px; }
 @media (max-width:760px) {
   #histagent-mobile-generate, #histagent-open-settings { display: inline-block; }
-  #histagent-open-settings { background: none; border: 0; color: #365589; text-decoration: underline; text-underline-offset: 3px; padding: 3px 0; font: inherit; font-size: 12px; }
+  #histagent-open-settings { background: none; border: 0; color: #285942; text-decoration: underline; text-underline-offset: 3px; padding: 3px 0; font: inherit; font-size: 12px; }
   .histagent-page .histagent-results { grid-row: 2; }
   .histagent-page .histagent-controls { grid-row: 3; display: block; }
   #histagent-settings > summary { display: list-item; padding: 10px 0; font-weight: 600; cursor: pointer; scroll-margin-top: 80px; }
@@ -211,3 +211,31 @@
   .histagent-page .histagent-selection-summary .histagent-generate { flex: 0 0 auto; }
   .histagent-page .histagent-results[data-ready=false] .ha-chat-welcome { padding-block: 10px 24px; }
 }
+
+/* Scientific workspaces use broad image fields and compact indexing type. */
+.histagent-page .atlas-product {
+  --ha-plum: #205542;
+  --ha-soft: #e6eee7;
+  --ha-ink: #202c24;
+  --ha-line: #d7dcd3;
+}
+.histagent-page .ha-workspace-heading { gap: 12px; }
+.histagent-page .ha-workspace-heading > span { font: 11px/1.4 var(--mono); color: #657268; }
+.histagent-page .ha-workspace-heading h1 { font: 400 clamp(18px, 1.65vw, 26px)/1.1 Georgia, serif; letter-spacing: -.035em; }
+.histagent-page .atlas-map-header h2 { color: #25362a; font: 400 clamp(21px, 1.55vw, 26px)/1.15 Georgia, serif; letter-spacing: -.035em; }
+.histagent-page .atlas-panel-heading p { color: #29382f; font-size: 15px; font-weight: 600; }
+.histagent-page .atlas-panel-heading .ha-panel-caption { color: #536359; }
+@media (max-width: 760px) {
+  .histagent-page .ha-workspace-heading h1 { font-size: 18px; }
+  .histagent-page .atlas-map-header h2 { font-size: 21px; }
+}
+
+.histagent-page .histagent-selection-summary { border-top: 1px solid #c5cec2; padding-top: 12px; }
+.histagent-page .histagent-selection-summary #histagent-selection-badge { color: #204e38; }
+.histagent-page .ha-chat-welcome h3 { font: 400 clamp(24px, 1.9vw, 31px)/1.16 Georgia, serif; letter-spacing: -.035em; }
+.histagent-page .ha-chat-welcome p { margin-top: 12px; }
+.histagent-page .histagent-controls > details > a { color: #255640; display: inline-block; margin-bottom: 12px; font-size: 12px; }
+.histagent-page .histagent-generate:disabled { opacity: .57; }
+.histagent-run-feedback { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 12px; margin-top: 12px; padding-top: 9px; border-top: 1px solid #d4dace; }
+.histagent-page .histagent-run-feedback .histagent-run-status { flex: 1 1 200px; min-height: 22px; margin: 0; padding: 0; border: 0; }
+.histagent-run-feedback a { color: #24563d; font-size: 12px; text-underline-offset: 3px; }

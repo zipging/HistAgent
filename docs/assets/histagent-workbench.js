@@ -91,6 +91,7 @@ let dragState = null;
 let suppressNextSpotClick = false;
 let selectionRevision = 0;
 let inferencePending = false;
+let pendingButtonLabel = "";
 let inferenceAttempt = 0;
 let activeChatRequest = null;
 
@@ -215,7 +216,7 @@ document.querySelector("#histagent-open-settings").addEventListener("click", () 
 });
 
 function updateCardActions() {
-  const label = inferencePending ? "Generating card…" : currentEvidence ? "Regenerate evidence card" : "Generate evidence card";
+  const label = inferencePending ? pendingButtonLabel : currentEvidence ? "Regenerate evidence card" : "Generate evidence card";
   for (const button of [generateButton, chatGenerateButton, mobileGenerate]) {
     button.disabled = inferencePending || !selectedSpot;
     button.textContent = label;
@@ -228,10 +229,20 @@ function updateCardActions() {
       : "Select a tissue spot to get started.";
 }
 
+function showRunPhase(title, message, buttonLabel) {
+  pendingButtonLabel = buttonLabel;
+  updateCardActions();
+  document.querySelector("#histagent-stage-title").textContent = title;
+  document.querySelector("#histagent-stage-description").textContent = message;
+  cardHint.textContent = message;
+  setStatus(message);
+}
+
 function setBusy(value) {
   inferencePending = value;
   updateCardActions();
   stageLoading.hidden = !value;
+  document.querySelector("#histagent-wait-example").hidden = !value;
 }
 
 function setWorkflowStep(name) {
@@ -770,19 +781,19 @@ async function generateEvidence() {
   const selection = captureSelection();
   inferenceAttempt += 1;
   setBusy(true);
-  setStatus(`Analyzing ${selection.spot.id} with HistAgent.`);
+  showRunPhase("Checking availability", "Checking whether the model can accept this spot.", "Checking…");
   try {
     await waitForHistAgentService({
       shouldContinue: () => isCurrentSelection(selection),
       onRateLimit: (seconds) => {
-        if (isCurrentSelection(selection)) setStatus(`The model host is busy. Checking again in ${seconds} seconds before submitting your spot.`);
+        if (isCurrentSelection(selection)) showRunPhase("Waiting for the model", `The model host is busy. Checking again in ${seconds} seconds before submitting your spot.`, "Waiting…");
       },
       onStarting: () => {
-        if (isCurrentSelection(selection)) setStatus("The model service is waking up. Analysis will start when it is ready. Loading can take a few minutes.");
+        if (isCurrentSelection(selection)) showRunPhase("Starting the model", "The model service is waking up. Analysis will start when it is ready. Loading can take a few minutes.", "Waiting…");
       }
     });
     if (!isCurrentSelection(selection)) return;
-    setStatus(`Analyzing ${selection.spot.id} with HistAgent.`);
+    showRunPhase("Preparing tissue views", "Preparing local and contextual crops from the selected spot.", "Preparing…");
     const localCanvas = canvasCrop(selection.spot.x, selection.spot.y, LOCAL_DIAMETER_UM);
     // Training stored the four-times context field at 256 px; the released
     // inference transform then applies its 224 px center crop.
@@ -794,6 +805,7 @@ async function generateEvidence() {
     // Image preparation and inference can finish after the user changes the
     // selection. Such a response must never become the new spot's evidence.
     if (!isCurrentSelection(selection)) return;
+    showRunPhase("Generating evidence card", `Requesting ranked genes for ${selection.spot.id}.`, "Generating card…");
     const outputs = await generateHistAgentReadout({
       localBlob,
       contextBlob,

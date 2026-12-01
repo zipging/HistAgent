@@ -1,0 +1,422 @@
+[
+  {
+    "file": "01.webp",
+    "label": "Skin",
+    "accession": "GSM5531131",
+    "series": "GSE182208",
+    "platform": "10x Genomics Visium",
+    "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM5531131",
+    "image_source": "https://huggingface.co/datasets/wli14/HistAgent-atlas-images/resolve/main/images/GSE182208_GSM5531131.webp",
+    "view": "Tissue detail",
+    "source_width": 550,
+    "source_height": 600,
+    "crop_xyxy": [
+      155,
+      75,
+      395,
+      255
+    ],
+    "width": 240,
+    "height": 180,
+    "sha256": "2ee08981bd1eed01b6166e64470476c5e335ed42b669eede8c2e526755624e05"
+  },
+  {
+    "file": "02.webp",
+    "label": "Breast carcinoma",
+    "accession": "GSM6177599",
+    "series": "GSE203612",
+    "platform": "10x Genomics Visium",
+    "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM6177599",
+    "image_source": "https://huggingface.co/datasets/wli14/HistAgent-atlas-images/resolve/main/images/GSE203612_GSM6177599.webp",
+    "view": "Tissue detail",
+    "source_width": 589,
+    "source_height": 600,
+    "crop_xyxy": [
+      208,
+      177,
+      464,
+      369
+    ],
+    "width": 256,
+    "height": 192,
+    "sha256": "a0cc8cfdb42ca30175bfd08ba72e3623072a9e1e09e2a3b3634bdb92ecb9b37b"
+  },
+  {
+    "file": "03.webp",
+    "label": "Liver",
+    "accession": "GSM5764426",
+    "series": "GSE192742",
+    "platform": "10x Genomics Visium",
+    "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM5764426",
+    "image_source": "https://huggingface.co/datasets/wli14/HistAgent-atlas-images/resolve/main/images/GSE192742_GSM5764426.webp",
+    "view": "Tissue detail",
+    "source_width": 590,
+    "source_height": 600,
+    "crop_xyxy": [
+      154,
+      215,
+      494,
+      470
+    ],
+    "width": 300,
+    "height": 225,
+    "sha256": "9253d25c61b477fe4712646f87bbf17bce7fc81bef045a11b045f73a3613179a"
+  },
+  {
+    "file": "04.webp",
+    "label": "Breast carcinoma",
+    "accession": "GSM7757973",
+    "series": "GSE242311",
+    "platform": "10x Genomics Visium",
+    "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM7757973",
+    "image_source": "https://huggingface.co/datasets/wli14/HistAgent-atlas-images/resolve/main/images/GSE242311_GSM7757973.webp",
+    "view": "Tissue detail",
+    "source_width": 600,
+    "source_height": 588,
+    "crop_xyxy": [
+      126,
+      143,
+      474,
+      404
+    ],
+    "width": 300,
+    "height": 225,
+    "sha256": "852e636ff63e4ec1b6c5f6325cb1d9c3d2db45858623ec9962363ef67b5cfa48"
+  },
+  {
+    "file": "05.webp",
+    "label": "Kidney",
+    "accession": "GSM6047775",
+    "series": "GSE183456",
+    "platform": "10x Genomics Visium",
+    "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM6047775",
+    "image_source": "https://huggingface.co/datasets/wli14/HistAgent-atlas-images/resolve/main/images/GSE183456_GSM6047775.webp",
+    "view": "Tissue detail",
+    "source_width": 557,
+    "source_height": 600,
+    "crop_xyxy": [
+      100,
+      237,
+      476,
+      519
+    ],
+    "width": 300,
+    "height": 225,
+    "sha256": "935a07672421dc2ac00e5ac38c92c58c9a96e028eeb1e7b8d41db6422e6194b8"
+  },
+  {
+    "file": "06.webp",
+    "label": "Synovium",
+    "accession": "GSM7146857",
+    "series": "GSE228972",
+    "platform": "10x Genomics Visium",
+    "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM7146857",
+    "image_source": "https://huggingface.co/datasets/wli14/HistAgent-atlas-images/resolve/main/images/GSE228972_GSM7146857.webp",
+    "view": "Tissue detail",
+    "source_width": 600,
+    "source_height": 600,
+    "crop_xyxy": [
+      273,
+      278,
+      537,
+      476
+    ],
+    "width": 264,
+    "height": 198,
+    "sha256": "91ff02be1eea02e573d8f2645acf973bc8d7ea0da716603d4c27a4b5ca48b875"
+  },
+  {
+    "file": "07.webp",
+    "label": "Ovarian carcinoma",
+    "accession": "GSM6177614",
+    "series": "GSE203612",
+    "platform": "10x Genomics Visium",
+    "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM6177614",
+    "image_source": "https://huggingface.co/datasets/wli14/HistAgent-atlas-images/resolve/main/images/GSE203612_GSM6177614.webp",
+    "view": "Tissue detail",
+    "source_width": 543,
+    "source_height": 600,
+    "crop_xyxy": [
+      230,
+      347,
+      466,
+      524
+    ],
+    "width": 236,
+    "height": 177,
+    "sha256": "fb6326178bbd32c4a2b9af8e9d3dd5b49525ab44111d076af799dd87a1639265"
+  },
+  {
+    "file": "08.webp",
+    "label": "Kidney carcinoma",
+    "accession": "GSM5924036",
+    "series": "GSE175540",
+    "platform": "10x Genomics Visium",
+    "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM5924036",
+    "image_source": "https://huggingface.co/datasets/wli14/HistAgent-atlas-images/resolve/main/images/GSE175540_GSM5924036.webp",
+    "view": "Tissue detail",
+    "source_width": 2000,
+    "source_height": 1988,
+    "crop_xyxy": [
+      70,
+      69,
+      950,
+      729
+    ],
+    "width": 300,
+    "height": 225,
+    "sha256": "80c541957f4d3c7485df74833aab89c31bb158439a9a5f51290c49fac9aa79b5"
+  },
+  {
+    "file": "09.webp",
+    "label": "Breast carcinoma",
+    "accession": "GSM7757970",
+    "series": "GSE242311",
+    "platform": "10x Genomics Visium",
+    "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM7757970",
+    "image_source": "https://huggingface.co/datasets/wli14/HistAgent-atlas-images/resolve/main/images/GSE242311_GSM7757970.webp",
+    "view": "Tissue detail",
+    "source_width": 600,
+    "source_height": 576,
+    "crop_xyxy": [
+      74,
+      85,
+      482,
+      391
+    ],
+    "width": 300,
+    "height": 225,
+    "sha256": "f84a0bd78d8f4668e823149a510082c3db2ae1a40cd1a0534db332f4b859c6ec"
+  },
+  {
+    "file": "10.webp",
+    "label": "Liver carcinoma",
+    "accession": "GSM7850822",
+    "series": "GSE245908",
+    "platform": "10x Genomics Visium",
+    "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM7850822",
+    "image_source": "https://huggingface.co/datasets/wli14/HistAgent-atlas-images/resolve/main/images/GSE245908_GSM7850822.webp",
+    "view": "Tissue detail",
+    "source_width": 574,
+    "source_height": 600,
+    "crop_xyxy": [
+      221,
+      179,
+      473,
+      368
+    ],
+    "width": 252,
+    "height": 189,
+    "sha256": "3b827e6d8274abe964a000a34db7c0844c955014d6eeaac4c6d43f2c20f381e4"
+  },
+  {
+    "file": "11.webp",
+    "label": "Liver",
+    "accession": "GSM5764425",
+    "series": "GSE192742",
+    "platform": "10x Genomics Visium",
+    "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM5764425",
+    "image_source": "https://huggingface.co/datasets/wli14/HistAgent-atlas-images/resolve/main/images/GSE192742_GSM5764425.webp",
+    "view": "Tissue detail",
+    "source_width": 600,
+    "source_height": 546,
+    "crop_xyxy": [
+      210,
+      151,
+      474,
+      349
+    ],
+    "width": 264,
+    "height": 198,
+    "sha256": "4d1a395a388dfc989a64e23a7b2830ccd55842b466f3ff73e9936aa9e5816f8a"
+  },
+  {
+    "file": "12.webp",
+    "label": "Breast carcinoma",
+    "accession": "GSM7757972",
+    "series": "GSE242311",
+    "platform": "10x Genomics Visium",
+    "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM7757972",
+    "image_source": "https://huggingface.co/datasets/wli14/HistAgent-atlas-images/resolve/main/images/GSE242311_GSM7757972.webp",
+    "view": "Tissue detail",
+    "source_width": 600,
+    "source_height": 590,
+    "crop_xyxy": [
+      126,
+      221,
+      390,
+      419
+    ],
+    "width": 264,
+    "height": 198,
+    "sha256": "cbc5eed0536b8f07a7ac1ed13496502ba4c835319322bb3ed6ac8d933f027ccb"
+  },
+  {
+    "file": "13.webp",
+    "label": "Ovarian carcinoma",
+    "accession": "GSM7090083",
+    "series": "GSE227019",
+    "platform": "10x Genomics Visium",
+    "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM7090083",
+    "image_source": "https://huggingface.co/datasets/wli14/HistAgent-atlas-images/resolve/main/images/GSE227019_GSM7090083.webp",
+    "view": "Tissue detail",
+    "source_width": 591,
+    "source_height": 600,
+    "crop_xyxy": [
+      80,
+      85,
+      420,
+      340
+    ],
+    "width": 300,
+    "height": 225,
+    "sha256": "e813207bb9693866a0379b1eb70731bb288c099844eac09d25a01ac7c047c31f"
+  },
+  {
+    "file": "14.webp",
+    "label": "Liver carcinoma",
+    "accession": "GSM6177612",
+    "series": "GSE203612",
+    "platform": "10x Genomics Visium",
+    "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM6177612",
+    "image_source": "https://huggingface.co/datasets/wli14/HistAgent-atlas-images/resolve/main/images/GSE203612_GSM6177612.webp",
+    "view": "Tissue detail",
+    "source_width": 600,
+    "source_height": 563,
+    "crop_xyxy": [
+      252,
+      205,
+      516,
+      403
+    ],
+    "width": 264,
+    "height": 198,
+    "sha256": "4f8f07fcce384a7b970ecdd24eeb3df539751dfae008aed3b1a48a4a92c57822"
+  },
+  {
+    "file": "15.webp",
+    "label": "Kidney",
+    "accession": "GSM6047776",
+    "series": "GSE183456",
+    "platform": "10x Genomics Visium",
+    "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM6047776",
+    "image_source": "https://huggingface.co/datasets/wli14/HistAgent-atlas-images/resolve/main/images/GSE183456_GSM6047776.webp",
+    "view": "Tissue detail",
+    "source_width": 557,
+    "source_height": 600,
+    "crop_xyxy": [
+      131,
+      99,
+      507,
+      381
+    ],
+    "width": 300,
+    "height": 225,
+    "sha256": "35ea8cd0bef2744827a06a1489196419da48ab4b467b74c5b72326cf972d39e7"
+  },
+  {
+    "file": "16.webp",
+    "label": "Breast carcinoma",
+    "accession": "GSM7757975",
+    "series": "GSE242311",
+    "platform": "10x Genomics Visium",
+    "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM7757975",
+    "image_source": "https://huggingface.co/datasets/wli14/HistAgent-atlas-images/resolve/main/images/GSE242311_GSM7757975.webp",
+    "view": "Tissue detail",
+    "source_width": 600,
+    "source_height": 592,
+    "crop_xyxy": [
+      74,
+      195,
+      482,
+      501
+    ],
+    "width": 300,
+    "height": 225,
+    "sha256": "f87adcb53655b62f91205f3218b1b1c3f9859560eceda6ccc581fd84d847c0aa"
+  },
+  {
+    "file": "17.webp",
+    "label": "Kidney carcinoma",
+    "accession": "GSM5924039",
+    "series": "GSE175540",
+    "platform": "10x Genomics Visium",
+    "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM5924039",
+    "image_source": "https://huggingface.co/datasets/wli14/HistAgent-atlas-images/resolve/main/images/GSE175540_GSM5924039.webp",
+    "view": "Tissue detail",
+    "source_width": 2000,
+    "source_height": 1947,
+    "crop_xyxy": [
+      70,
+      68,
+      1430,
+      1088
+    ],
+    "width": 300,
+    "height": 225,
+    "sha256": "d200cb5741c38eee0e3cbf60bc86a8d3da0c0f5367562de3b42c2e506e7602ec"
+  },
+  {
+    "file": "18.webp",
+    "label": "Skin",
+    "accession": "GSM5907079",
+    "series": "GSE197023",
+    "platform": "10x Genomics Visium",
+    "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM5907079",
+    "image_source": "https://huggingface.co/datasets/wli14/HistAgent-atlas-images/resolve/main/images/GSE197023_GSM5907079.webp",
+    "view": "Tissue detail",
+    "source_width": 600,
+    "source_height": 598,
+    "crop_xyxy": [
+      252,
+      200,
+      516,
+      398
+    ],
+    "width": 264,
+    "height": 198,
+    "sha256": "e26e6aec7ef8979b81cb2836a33679b9cedf78c7bb63d35e1449506fdde22d95"
+  },
+  {
+    "file": "19.webp",
+    "label": "Gastric stromal tumor",
+    "accession": "GSM6177607",
+    "series": "GSE203612",
+    "platform": "10x Genomics Visium",
+    "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM6177607",
+    "image_source": "https://huggingface.co/datasets/wli14/HistAgent-atlas-images/resolve/main/images/GSE203612_GSM6177607.webp",
+    "view": "Tissue detail",
+    "source_width": 600,
+    "source_height": 536,
+    "crop_xyxy": [
+      315,
+      276,
+      579,
+      474
+    ],
+    "width": 264,
+    "height": 198,
+    "sha256": "c2d67b6231a29d67af305da781f6adf6e55a1b9421287e5ec9444069f4bb4837"
+  },
+  {
+    "file": "20.webp",
+    "label": "Liver",
+    "accession": "GSM5764427",
+    "series": "GSE192742",
+    "platform": "10x Genomics Visium",
+    "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM5764427",
+    "image_source": "https://huggingface.co/datasets/wli14/HistAgent-atlas-images/resolve/main/images/GSE192742_GSM5764427.webp",
+    "view": "Tissue detail",
+    "source_width": 600,
+    "source_height": 569,
+    "crop_xyxy": [
+      168,
+      114,
+      432,
+      312
+    ],
+    "width": 264,
+    "height": 198,
+    "sha256": "ca4cfc4192f7607a80fa05f1bc1c0f241f3019b7967b006055948fddc0b35792"
+  }
+]

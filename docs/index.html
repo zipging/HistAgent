@@ -22,6 +22,7 @@
     <link rel="stylesheet" href="/assets/editorial.css?v=20261114-lighttable">
     <link rel="stylesheet" href="/assets/product-shell.css?v=20261126brand">
     <link rel="stylesheet" href="/assets/overview-product.css?v=20261114unified1">
+    <link rel="stylesheet" href="/assets/specimen-plate.css">
   </head>
   <body class="ha-home ha-product-site">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -41,40 +42,39 @@
       </div>
     </header>
 
-    <div class="ha-page-toolbar"><div class="ha-page-heading"><span>HistAgent /</span><strong>Overview</strong></div></div>
-    <div class="ha-overview-workspace">
-      <aside class="ha-overview-sidebar" aria-label="Overview directory">
-        <div class="ha-overview-sidebar-heading"><strong>Overview</strong><span>HistAgent at a glance</span></div>
-        <nav aria-label="Overview sections">
-          <a href="#hero-title">Introduction</a>
-          <a href="#workspaces-heading">Interactive workspaces</a>
-          <a href="#framework-heading">Framework</a>
-          <a href="#tutorials-heading">Runnable notebooks</a>
-        </nav>
-      </aside>
     <main id="main">
       <div class="ha-shell">
-        <section class="ha-hero" aria-labelledby="hero-title">
-          <div class="ha-hero-copy">
-            <p class="ha-eyebrow">Spot · whole-slide · atlas</p>
-            <h1 class="ha-hero-title" id="hero-title">Spatial molecular reasoning <span>from routine histology</span></h1>
-            <p class="ha-lede">HistAgent combines a visual-omics foundation model with a spatial agentic module to support spatial molecular analysis, interactive biological analysis, whole-slide clinical prediction and atlas-scale retrieval.</p>
-            <div class="ha-actions">
-              <a class="ha-button ha-button--primary" href="/histagent/">Analyze tissue <span aria-hidden="true">↗</span></a>
-              <a class="ha-button ha-button--secondary" href="/atlas-explorer/">Explore Atlas <span aria-hidden="true">↗</span></a>
-            </div>
-            <p class="fine-print">No sign-in required. Start with the public example or your own image.</p>
-            <a class="ha-text-link ha-hero-tutorial-link" href="/tutorials/">Reproduce the analyses with our tutorials <span aria-hidden="true">→</span></a>
+        <section class="plate-hero" aria-labelledby="hero-title">
+          <div class="plate-title">
+            <h1 id="hero-title">HistAgent</h1>
+            <p>Spatial molecular reasoning<br>from routine histology.</p>
+            <div class="plate-actions"><a class="plate-primary" href="/histagent/">Open Workbench <span aria-hidden="true">↗</span></a><a href="/atlas-explorer/">Explore Atlas <span aria-hidden="true">→</span></a></div>
+            <small>Use the public example or upload your own H&amp;E image.</small>
           </div>
-          <figure class="ha-specimen">
-            <img class="ha-specimen-image" src="/assets/visium-gsm5732357-tissue.jpg" width="1990" height="2000" fetchpriority="high" decoding="async" alt="H&amp;E-stained breast tissue section from 10x Visium sample GSM5732357">
-            <figcaption class="ha-specimen-caption">
-              <span class="ha-specimen-label">10x Visium · H&amp;E</span>
-              <div class="ha-specimen-description">
-                <strong>Breast tissue · GSM5732357</strong>
-                <p>H&amp;E-stained breast cancer tissue section.</p>
-              </div>
-            </figcaption>
+          <figure class="plate-object">
+            <div class="plate-stage"><div class="plate-world"><ul class="specimen-wheel" aria-label="Visium tissue specimens">
+              <li style="--x:0.00000;--z:0.37500;--yaw:0.00deg"><img width="320" height="240" src="/assets/specimen-wheel/01.webp" alt="Skin tissue detail, GSM5531131"><span aria-hidden="true">GSM5531131</span></li>
+              <li style="--x:0.11589;--z:0.35665;--yaw:18.85deg"><img width="320" height="240" src="/assets/specimen-wheel/02.webp" alt="Breast carcinoma tissue detail, GSM6177599"><span aria-hidden="true">GSM6177599</span></li>
+              <li style="--x:0.22042;--z:0.30339;--yaw:35.85deg"><img width="320" height="240" src="/assets/specimen-wheel/03.webp" alt="Liver tissue detail, GSM5764426"><span aria-hidden="true">GSM5764426</span></li>
+              <li style="--x:0.30339;--z:0.22042;--yaw:49.35deg"><img width="320" height="240" src="/assets/specimen-wheel/04.webp" alt="Breast carcinoma tissue detail, GSM7757973"><span aria-hidden="true">GSM7757973</span></li>
+              <li style="--x:0.35665;--z:0.11589;--yaw:58.01deg"><img width="320" height="240" src="/assets/specimen-wheel/05.webp" alt="Kidney tissue detail, GSM6047775"><span aria-hidden="true">GSM6047775</span></li>
+              <li style="--x:0.37500;--z:0.00000;--yaw:61.00deg"><img width="320" height="240" src="/assets/specimen-wheel/06.webp" alt="Synovium tissue detail, GSM7146857"><span aria-hidden="true">GSM7146857</span></li>
+              <li style="--x:0.35665;--z:-0.11589;--yaw:58.01deg"><img width="320" height="240" src="/assets/specimen-wheel/07.webp" alt="Ovarian carcinoma tissue detail, GSM6177614"><span aria-hidden="true">GSM6177614</span></li>
+              <li style="--x:0.30339;--z:-0.22042;--yaw:49.35deg"><img width="320" height="240" src="/assets/specimen-wheel/08.webp" alt="Kidney carcinoma tissue detail, GSM5924036"><span aria-hidden="true">GSM5924036</span></li>
+              <li style="--x:0.22042;--z:-0.30339;--yaw:35.85deg"><img width="320" height="240" src="/assets/specimen-wheel/09.webp" alt="Breast carcinoma tissue detail, GSM7757970"><span aria-hidden="true">GSM7757970</span></li>
+              <li style="--x:0.11589;--z:-0.35665;--yaw:18.85deg"><img width="320" height="240" src="/assets/specimen-wheel/10.webp" alt="Liver carcinoma tissue detail, GSM7850822"><span aria-hidden="true">GSM7850822</span></li>
+              <li style="--x:0.00000;--z:-0.37500;--yaw:0.00deg"><img width="320" height="240" src="/assets/specimen-wheel/11.webp" alt="Liver tissue detail, GSM5764425"><span aria-hidden="true">GSM5764425</span></li>
+              <li style="--x:-0.11589;--z:-0.35665;--yaw:-18.85deg"><img width="320" height="240" src="/assets/specimen-wheel/12.webp" alt="Breast carcinoma tissue detail, GSM7757972"><span aria-hidden="true">GSM7757972</span></li>
+              <li style="--x:-0.22042;--z:-0.30339;--yaw:-35.85deg"><img width="320" height="240" src="/assets/specimen-wheel/13.webp" alt="Ovarian carcinoma tissue detail, GSM7090083"><span aria-hidden="true">GSM7090083</span></li>
+              <li style="--x:-0.30339;--z:-0.22042;--yaw:-49.35deg"><img width="320" height="240" src="/assets/specimen-wheel/14.webp" alt="Liver carcinoma tissue detail, GSM6177612"><span aria-hidden="true">GSM6177612</span></li>
+              <li style="--x:-0.35665;--z:-0.11589;--yaw:-58.01deg"><img width="320" height="240" src="/assets/specimen-wheel/15.webp" alt="Kidney tissue detail, GSM6047776"><span aria-hidden="true">GSM6047776</span></li>
+              <li style="--x:-0.37500;--z:-0.00000;--yaw:-61.00deg"><img width="320" height="240" src="/assets/specimen-wheel/16.webp" alt="Breast carcinoma tissue detail, GSM7757975"><span aria-hidden="true">GSM7757975</span></li>
+              <li style="--x:-0.35665;--z:0.11589;--yaw:-58.01deg"><img width="320" height="240" src="/assets/specimen-wheel/17.webp" alt="Kidney carcinoma tissue detail, GSM5924039"><span aria-hidden="true">GSM5924039</span></li>
+              <li style="--x:-0.30339;--z:0.22042;--yaw:-49.35deg"><img width="320" height="240" src="/assets/specimen-wheel/18.webp" alt="Skin tissue detail, GSM5907079"><span aria-hidden="true">GSM5907079</span></li>
+              <li style="--x:-0.22042;--z:0.30339;--yaw:-35.85deg"><img width="320" height="240" src="/assets/specimen-wheel/19.webp" alt="Gastric stromal tumor tissue detail, GSM6177607"><span aria-hidden="true">GSM6177607</span></li>
+              <li style="--x:-0.11589;--z:0.35665;--yaw:-18.85deg"><img width="320" height="240" src="/assets/specimen-wheel/20.webp" alt="Liver tissue detail, GSM5764427"><span aria-hidden="true">GSM5764427</span></li>
+            </ul></div></div>
+            <figcaption class="plate-caption"><span>H&amp;E tissue details <i>·</i> 10x Visium</span><button type="button" id="wheel-motion" hidden>Pause rotation</button></figcaption>
           </figure>
         </section>
 
@@ -90,8 +90,8 @@
         <section class="ha-section" aria-labelledby="workspaces-heading">
           <div class="ha-section-heading">
             <div>
-              <p class="ha-eyebrow">Interactive workspaces</p>
-              <h2 id="workspaces-heading">Start with tissue.<br>Follow the evidence.</h2>
+
+              <h2 id="workspaces-heading">Choose a workspace</h2>
             </div>
             <p>Analyze a selected tissue location, or retrieve related molecular states from the measured spatial transcriptomics evidence bank.</p>
           </div>
@@ -127,7 +127,7 @@
               <figcaption><span>HistAgent model and spatial analysis workflow.</span><a href="/assets/framework.png">View full figure <span aria-hidden="true">↗</span></a></figcaption>
             </figure>
             <div class="ha-method-copy">
-              <p class="ha-eyebrow">Method at a glance</p>
+
               <h2 id="framework-heading">A unified framework for spatial molecular analysis</h2>
               <p>HistAgent couples a visual-omics foundation model with a spatial agentic module to connect local and contextual H&amp;E morphology with question-driven analysis of local tissue states.</p>
               <ul class="ha-method-list">
@@ -183,7 +183,6 @@
         </section>
       </div>
     </main>
-    </div>
 
     <footer class="site-footer">
       <div class="page-shell footer-grid">
@@ -196,6 +195,7 @@
         </div>
       </div>
     </footer>
+    <script type="module" src="/assets/specimen-wheel.js"></script>
     <script src="/assets/site.js?v=20260727paper1"></script>
   </body>
 </html>

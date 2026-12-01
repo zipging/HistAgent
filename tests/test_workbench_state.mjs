@@ -499,11 +499,15 @@ test("explicit analysis waits for cold-start readiness then submits once", async
   const analysis = app.run("generateEvidence()");
   await started.promise;
   assert.match(app.node("#histagent-run-status").textContent, /waking up.*Analysis will start/);
+  assert.equal(app.node("#histagent-stage-title").textContent, "Starting the model");
+  assert.equal(app.node("#histagent-stage-description").textContent, app.node("#histagent-run-status").textContent);
+  assert.equal(app.node("#histagent-wait-example").hidden, false);
   assert.equal(submissions, 0);
   assert.equal(app.node("#histagent-generate").disabled, true);
   ready.resolve({ status: "available" });
   await analysis;
   assert.equal(submissions, 1);
+  assert.equal(app.node("#histagent-wait-example").hidden, true);
   assert.equal(app.node("#histagent-selection-badge").textContent, "Evidence ready");
 });
 

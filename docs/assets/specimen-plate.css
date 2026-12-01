@@ -1,0 +1,53 @@
+.ha-home {
+  --paper: #fafaf6;
+  --pin: #194e3b;
+  --print: #202c26;
+  --quiet: #586359;
+  --rule: #d8dfd6;
+  background: var(--paper);
+  color: var(--print);
+}
+.ha-home .ha-shell { max-width: 1400px; padding-inline: clamp(18px,5.2vw,84px); }
+
+.plate-hero { display:grid; grid-template-columns:minmax(275px,.76fr) minmax(0,1.65fr); gap:2%; align-items:center; min-height:min(600px,48vw); padding:45px 0 30px; }
+.plate-title { position:relative; z-index:2; }
+.ha-home .plate-title h1 { margin:0; color:var(--print); font:normal clamp(70px,7.7vw,126px)/1 Georgia,"Times New Roman",serif; letter-spacing:-.073em; }
+.plate-title p { margin:16px 0 0; color:#38463b; font:normal clamp(20px,2.05vw,32px)/1.24 Georgia,serif; }
+.plate-title small { display:block; margin-top:16px; font:12px/1.5 var(--sans); color:var(--quiet); }
+.plate-actions { display:flex; align-items:center; gap:18px; flex-wrap:wrap; margin-top:28px; }
+.plate-actions a { color:var(--pin); text-decoration:none; font:500 14px/1.35 var(--sans); padding-block:10px; }
+.plate-actions .plate-primary { display:inline-flex; gap:16px; align-items:center; padding:12px 17px; background:var(--pin); border-radius:5px; color:white; }
+.plate-actions .plate-primary:hover { background:#113b2c; }
+.plate-actions a:not(.plate-primary):hover { text-decoration:underline; }
+.plate-object { container-type:inline-size; margin:0; min-width:0; }
+.plate-stage { position:relative; height:60cqw; perspective:155cqw; perspective-origin:50% 45%; }
+.plate-world { position:absolute; inset:0; transform-style:preserve-3d; transform:rotateZ(-10deg) rotateX(-25deg); }
+.specimen-wheel { position:absolute; inset:0; transform-style:preserve-3d; margin:0; padding:0; list-style:none; }
+.specimen-wheel li { position:absolute; left:50%; top:50%; width:11.8cqw; height:14.2cqw; transform:translate(-50%,-50%) translate3d(calc(var(--x)*100cqw),0,calc(var(--z)*100cqw)) rotateY(var(--yaw)); border:1px solid #bdbcb6; border-radius:2px; background:linear-gradient(130deg,#fdfdf9,#e3e4de); box-shadow:1px 1px 0 #c7cbc2,2px 3px 6px #36352a21; }
+.specimen-wheel img { display:block; width:calc(100% - 5px); height:80%; object-fit:cover; margin:2px auto 0; }
+.specimen-wheel li span { display:block; position:absolute; left:8%; bottom:4%; font:500 clamp(5px,.81cqw,9px)/1 var(--mono); letter-spacing:.055em; color:#546055; }
+.plate-caption { display:flex; justify-content:space-between; gap:6px; align-items:center; min-height:38px; border-top:1px solid var(--rule); color:var(--quiet); font:11px/1.4 var(--mono); }
+.plate-caption i { font-style:normal; margin:0 4px; }
+.plate-caption button { background:transparent; border:0; color:var(--pin); padding:10px 0 10px 10px; font:inherit; cursor:pointer; }
+.plate-caption button::before { content:"Ⅱ"; margin-right:7px; }
+.plate-caption button[data-playing=false]::before { content:"▷"; }
+.ha-home .ha-corpus { padding-block:22px; border-color:var(--rule); }
+.ha-home .ha-corpus strong { font:normal clamp(26px,2.5vw,40px)/1.16 Georgia,serif; color:var(--print); }
+.ha-home .ha-corpus span { color:var(--quiet); font-size:13px; }
+.ha-home .ha-section { padding-block:clamp(32px,4vw,65px); }
+.ha-home .ha-section-heading h2,.ha-home .ha-method-copy h2 { font:normal clamp(28px,3.2vw,48px)/1.08 Georgia,serif; letter-spacing:-.035em; color:var(--print); }
+.ha-home :is(.ha-app-name,.ha-app-link,.ha-text-link,.ha-method-figure figcaption a) { color:var(--pin); }
+.ha-home .ha-section-heading > p,.ha-home .ha-app-card p { color:var(--quiet); font-size:14px; }
+.ha-home a:focus-visible,.ha-home button:focus-visible { outline:2px solid var(--pin); outline-offset:4px; }
+
+@media(max-width:760px) {
+ .ha-home .ha-shell { padding-inline:20px; }
+ .plate-hero { display:flex; flex-direction:column; gap:8px; align-items:stretch; padding:28px 0 13px; }
+ .plate-title { text-align:center; }
+ .ha-home .plate-title h1 { font-size:clamp(56px,12vw,88px); }
+ .plate-title p { margin-top:7px; font-size:20px; }
+ .plate-actions { margin-top:15px; justify-content:center; }
+ .plate-title small { font-size:11px; margin-top:9px; }
+ .plate-stage { height:64cqw; }
+ .plate-caption { font-size:10px; }
+}

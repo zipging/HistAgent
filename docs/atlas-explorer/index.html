@@ -16,7 +16,7 @@
     <link rel="stylesheet" href="/assets/design-system.css?v=20261114-figure2-logo1">
     <link rel="stylesheet" href="/assets/editorial.css?v=20261114-lighttable">
     <link rel="stylesheet" href="/assets/product-shell.css?v=20261126brand">
-    <link rel="stylesheet" href="/assets/atlas-product.css?v=20261114product1">
+    <link rel="stylesheet" href="/assets/atlas-product.css?v=20261201plate">
   </head>
   <body class="atlas-page atlas-explorer-page ha-product-site">
     <a class="skip-link" href="#atlas-workbench">Skip to Atlas Explorer</a>
@@ -83,91 +83,95 @@
             </div>
 
             <div id="atlas-text-filters">
-              <label class="atlas-field" for="atlas-dataset">
-                <span class="atlas-label">Dataset</span>
-                <select id="atlas-dataset">
-                  <option>Evidence bank</option>
-                </select>
-              </label>
-
-              <label class="atlas-field" for="atlas-species">
-                <span class="atlas-label">Species</span>
-                <select id="atlas-species">
-                  <option value="human" selected>Human</option>
-                  <option value="mouse">Mouse</option>
-                  <option value="Any">Any</option>
-                </select>
-              </label>
-
-              <label class="atlas-field" for="atlas-organ">
-                <span class="atlas-label">Tissue</span>
-                <select id="atlas-organ">
-                  <option value="Any" selected>Any tissue</option>
-                  <option value="brain">Brain</option>
-                  <option value="breast">Breast</option>
-                  <option value="colon">Colon</option>
-                  <option value="heart">Heart</option>
-                  <option value="kidney">Kidney</option>
-                  <option value="liver">Liver</option>
-                  <option value="lung">Lung</option>
-                  <option value="skin">Skin</option>
-                  <option value="spleen">Spleen</option>
-                  <option value="stomach">Stomach</option>
-                </select>
-              </label>
-
-              <label class="atlas-field" for="atlas-slide">
-                <span class="atlas-label">Atlas slide</span>
-                <select id="atlas-slide">
-                  <option value="__ready__">All image-ready slides</option>
-                </select>
-              </label>
-
-              <fieldset class="atlas-evidence-filters">
-                <legend>Evidence filters</legend>
-                <label>
-                  <span>Cell type</span>
-                  <select id="atlas-cell-filter">
-                    <option value="">Any</option>
-                    <option value="B cell-rich">B cell-rich</option>
-                    <option value="T cell-rich">T cell-rich</option>
-                    <option value="epithelial">Epithelial</option>
-                    <option value="stromal">Stromal</option>
-                    <option value="myeloid">Myeloid</option>
-                    <option value="cardiomyocyte">Cardiomyocyte</option>
-                    <option value="oligodendrocyte">Oligodendrocyte</option>
+              <input id="atlas-show-filters" class="atlas-show-filters" type="checkbox" aria-controls="atlas-filter-options">
+              <label for="atlas-show-filters" class="atlas-filter-disclosure">Search filters</label>
+              <div class="atlas-filter-options" id="atlas-filter-options">
+                <label class="atlas-field" for="atlas-dataset">
+                  <span class="atlas-label">Dataset</span>
+                  <select id="atlas-dataset">
+                    <option>Evidence bank</option>
                   </select>
                 </label>
-                <label>
-                  <span>Pathway</span>
-                  <select id="atlas-pathway-filter">
-                    <option value="">Any</option>
-                    <option value="antigen presentation">Antigen presentation</option>
-                    <option value="muscle contraction">Muscle contraction</option>
-                    <option value="oxidative phosphorylation">Oxidative phosphorylation</option>
-                    <option value="myelination">Myelination</option>
-                    <option value="epithelial-to-mesenchymal transition">EMT</option>
-                  </select>
-                </label>
-                <label>
-                  <span>Microenvironment</span>
-                  <select id="atlas-microenvironment-filter">
-                    <option value="">Any</option>
-                    <option value="tumor-adjacent">Tumor-adjacent</option>
-                    <option value="TLS-like">TLS-like</option>
-                    <option value="tumor-stroma interface">Tumor–stroma interface</option>
-                    <option value="glioma edge">Glioma edge</option>
-                    <option value="myocardium">Myocardium</option>
-                  </select>
-                </label>
-              </fieldset>
 
-              <div class="atlas-active-evidence">
-                <span class="atlas-label">Active query evidence</span>
-                <div id="query-evidence-chips">
-                  <span>Tumor-adjacent</span>
-                  <span>Immune-stromal</span>
-                  <span>Interface</span>
+                <label class="atlas-field" for="atlas-species">
+                  <span class="atlas-label">Species</span>
+                  <select id="atlas-species">
+                    <option value="human" selected>Human</option>
+                    <option value="mouse">Mouse</option>
+                    <option value="Any">Any</option>
+                  </select>
+                </label>
+
+                <label class="atlas-field" for="atlas-organ">
+                  <span class="atlas-label">Tissue</span>
+                  <select id="atlas-organ">
+                    <option value="Any" selected>Any tissue</option>
+                    <option value="brain">Brain</option>
+                    <option value="breast">Breast</option>
+                    <option value="colon">Colon</option>
+                    <option value="heart">Heart</option>
+                    <option value="kidney">Kidney</option>
+                    <option value="liver">Liver</option>
+                    <option value="lung">Lung</option>
+                    <option value="skin">Skin</option>
+                    <option value="spleen">Spleen</option>
+                    <option value="stomach">Stomach</option>
+                  </select>
+                </label>
+
+                <label class="atlas-field" for="atlas-slide">
+                  <span class="atlas-label">Atlas slide</span>
+                  <select id="atlas-slide">
+                    <option value="__ready__">All image-ready slides</option>
+                  </select>
+                </label>
+
+                <fieldset class="atlas-evidence-filters">
+                  <legend>Evidence filters</legend>
+                  <label>
+                    <span>Cell type</span>
+                    <select id="atlas-cell-filter">
+                      <option value="">Any</option>
+                      <option value="B cell-rich">B cell-rich</option>
+                      <option value="T cell-rich">T cell-rich</option>
+                      <option value="epithelial">Epithelial</option>
+                      <option value="stromal">Stromal</option>
+                      <option value="myeloid">Myeloid</option>
+                      <option value="cardiomyocyte">Cardiomyocyte</option>
+                      <option value="oligodendrocyte">Oligodendrocyte</option>
+                    </select>
+                  </label>
+                  <label>
+                    <span>Pathway</span>
+                    <select id="atlas-pathway-filter">
+                      <option value="">Any</option>
+                      <option value="antigen presentation">Antigen presentation</option>
+                      <option value="muscle contraction">Muscle contraction</option>
+                      <option value="oxidative phosphorylation">Oxidative phosphorylation</option>
+                      <option value="myelination">Myelination</option>
+                      <option value="epithelial-to-mesenchymal transition">EMT</option>
+                    </select>
+                  </label>
+                  <label>
+                    <span>Microenvironment</span>
+                    <select id="atlas-microenvironment-filter">
+                      <option value="">Any</option>
+                      <option value="tumor-adjacent">Tumor-adjacent</option>
+                      <option value="TLS-like">TLS-like</option>
+                      <option value="tumor-stroma interface">Tumor–stroma interface</option>
+                      <option value="glioma edge">Glioma edge</option>
+                      <option value="myocardium">Myocardium</option>
+                    </select>
+                  </label>
+                </fieldset>
+
+                <div class="atlas-active-evidence">
+                  <span class="atlas-label">Active query evidence</span>
+                  <div id="query-evidence-chips">
+                    <span>Tumor-adjacent</span>
+                    <span>Immune-stromal</span>
+                    <span>Interface</span>
+                  </div>
                 </div>
               </div>
             </div>
