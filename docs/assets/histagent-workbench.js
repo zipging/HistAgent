@@ -205,10 +205,11 @@ const mobileGenerate = document.querySelector("#histagent-mobile-generate");
 const resultsPane = document.querySelector("#histagent-results");
 const conversationTitle = document.querySelector("#histagent-conversation-title");
 const imageSettings = document.querySelector("#histagent-settings");
-document.querySelector("#histagent-open-settings").addEventListener("click", () => {
-  imageSettings.open = true;
-  imageSettings.querySelector("summary").focus();
-});
+const compactSettings = window.matchMedia?.("(max-width: 760px)");
+if (compactSettings) {
+  imageSettings.open = !compactSettings.matches;
+  compactSettings.addEventListener("change", ({ matches }) => { imageSettings.open = !matches; });
+}
 
 function updateCardActions() {
   const label = inferencePending ? pendingButtonLabel : currentEvidence ? "Regenerate evidence card" : "Generate evidence card";

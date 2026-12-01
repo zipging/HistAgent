@@ -186,7 +186,7 @@
 .histagent-page .ha-chat-welcome .histagent-generate { margin-top: 16px; min-height: 42px; }
 
 /* Keep the selected spot and its primary action together. */
-#histagent-mobile-generate, #histagent-open-settings, #histagent-settings > summary { display: none; }
+#histagent-mobile-generate, #histagent-settings > summary { display: none; }
 .histagent-page #histagent-selection-badge { display: block; padding: 0; border: 0; background: none; color: #263528; font-size: 15px; font-weight: 600; }
 .histagent-selection-summary > div { min-width: 0; }
 .histagent-page #histagent-image-name { font-family: var(--sans); line-height: 1.4; }
@@ -199,10 +199,10 @@
 .histagent-page .histagent-results[data-ready=true] #histagent-evidence-badge { font: 600 15px var(--sans); color: #263528; }
 .histagent-page .histagent-results[data-ready=true] #histagent-conversation-title { font-size: 18px; }
 @media (max-width:760px) {
-  #histagent-mobile-generate, #histagent-open-settings { display: inline-block; }
-  #histagent-open-settings { background: none; border: 0; color: #285942; text-decoration: underline; text-underline-offset: 3px; padding: 3px 0; font: inherit; font-size: 15px; }
-  .histagent-page .histagent-results { grid-row: 2; }
-  .histagent-page .histagent-controls { grid-row: 3; display: block; }
+  #histagent-mobile-generate { display: inline-block; }
+  .histagent-page .histagent-results { grid-row: 3; }
+  .histagent-page .histagent-controls { grid-row: 1; display: block; padding: 4px 16px; }
+  .histagent-page .histagent-tissue-panel { grid-row: 2; }
   #histagent-settings > summary { display: list-item; padding: 10px 0; font-weight: 600; cursor: pointer; scroll-margin-top: 80px; }
   #histagent-settings[open] > summary { margin-bottom: 16px; }
   .histagent-page .histagent-results[data-ready=false], .histagent-page .histagent-results[data-ready=false] .histagent-chat-section { min-height: 0; }
@@ -251,14 +251,14 @@
 @media(min-width:761px) {
   .histagent-page .histagent-workspace {
     height:auto; min-height:0; overflow:visible; align-items:start;
-    grid-template-columns:minmax(0,1fr) clamp(325px,30vw,455px);
-    grid-template-rows:auto 1fr;
-    grid-template-areas:"slide setup" "slide results";
+    grid-template-columns:clamp(230px,18vw,280px) minmax(0,1fr) clamp(308px,24vw,390px);
+    grid-template-rows:auto;
+    grid-template-areas:"setup slide results";
   }
   .histagent-page .histagent-tissue-panel { grid-area:slide; min-height:0; grid-template-rows:auto auto auto auto; padding:16px clamp(16px,2vw,28px); }
   .histagent-page .histagent-tissue-stage { height:min(72dvh,68vw); min-height:470px; }
   .histagent-page .histagent-tissue-header { min-height:0; margin-bottom:12px; flex-wrap:wrap; row-gap:4px; }
-  .histagent-page .histagent-controls { grid-area:setup; padding:0 20px; border:0; border-bottom:1px solid var(--ha-line); }
+  .histagent-page .histagent-controls { grid-area:setup; align-self:stretch; padding:0 16px; border:0; border-right:1px solid var(--ha-line); }
   #histagent-settings > summary { display:list-item; padding:16px 0; cursor:pointer; color:#194e3b; font:600 16px/1.4 var(--sans); }
   #histagent-settings[open] { padding-bottom:20px; }
   .histagent-page .histagent-results { grid-area:results; height:auto; min-height:470px; overflow:visible; border:0; }
@@ -275,11 +275,11 @@
   .histagent-page #histagent-mobile-generate { padding:8px; }
   .histagent-page .ha-chat-prompts summary,.histagent-page .atlas-results-header,.histagent-page .ha-evidence-panel > summary { flex-wrap:wrap; }
 }
-@media(min-width:761px) and (max-width:900px) {
+@media(min-width:761px) and (max-width:1099px) {
   .histagent-page .histagent-workspace {
-    grid-template-columns: minmax(230px,.7fr) minmax(0,1.3fr);
+    grid-template-columns: clamp(220px,25vw,250px) minmax(0,1fr);
     grid-template-rows:auto auto;
-    grid-template-areas:"slide slide" "setup results";
+    grid-template-areas:"setup slide" "setup results";
   }
   .histagent-page .histagent-tissue-stage { height:min(73dvh,84vw); }
 }
