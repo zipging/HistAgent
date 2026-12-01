@@ -22,7 +22,7 @@
     <link rel="stylesheet" href="/assets/editorial.css?v=20261114-lighttable">
     <link rel="stylesheet" href="/assets/product-shell.css?v=20261201white">
     <link rel="stylesheet" href="/assets/overview-product.css?v=20261114unified1">
-    <link rel="stylesheet" href="/assets/specimen-plate.css?v=20261201white">
+    <link rel="stylesheet" href="/assets/specimen-plate.css?v=20261201fig1ab">
   </head>
   <body class="ha-home ha-product-site">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -77,22 +77,6 @@
           </figure>
         </section>
 
-        <section class="case-study" aria-labelledby="workspaces-heading">
-          <div class="case-tissue">
-            <svg viewBox="0 0 2000 1988" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Renal carcinoma H&amp;E section GSM5924036, with the example spot marked">
-              <image href="/assets/gsm5924036.jpg" width="2000" height="1988"/>
-              <circle cx="926.4877" cy="1024.5041" r="28" fill="none" stroke="#183d33" stroke-width="12"/>
-              <circle cx="926.4877" cy="1024.5041" r="28" fill="none" stroke="white" stroke-width="5"/>
-            </svg>
-          </div>
-          <div class="case-readout">
-            <h2 id="workspaces-heading">From tissue to <br>ranked genes</h2>
-            <p>For the marked spot in this renal carcinoma section, HistAgent ranked these genes highest.</p>
-            <ol aria-label="Top three predicted genes"><li>IGKC</li><li>IGHG1</li><li>IGHG2</li></ol>
-            <a href="/histagent/example/">View the full example <span aria-hidden="true">→</span></a>
-          </div>
-        </section>
-
         <section class="ha-corpus-section" aria-label="HistAgent corpus and model summary">
           <ul class="ha-corpus">
             <li><strong>2.23M</strong><span>paired H&amp;E–ST spots</span></li>
@@ -105,21 +89,15 @@
         <section class="ha-section ha-method" aria-labelledby="framework-heading">
           <div class="ha-method-grid">
             <figure class="ha-method-figure">
-              <a href="/assets/framework.png" aria-label="View the HistAgent model and spatial analysis workflow at full size">
-                <img src="/assets/framework.png" width="2481" height="1867" loading="lazy" decoding="async" alt="HistAgent visual-omics foundation model and spatial agentic module">
+              <a href="/assets/figure-1ab.pdf" aria-label="Open Figure 1a–b as a PDF">
+                <img src="/assets/figure-1ab.svg" width="591" height="445" loading="lazy" decoding="async" alt="Panel a shows how paired H&amp;E views produce a ranked gene list and an evidence card. Panel b shows the human and mouse tissues and the two training corpora.">
               </a>
-              <figcaption><a href="/assets/framework.png">View full figure <span aria-hidden="true">↗</span></a></figcaption>
+              <figcaption><a href="/assets/figure-1ab.pdf">Figure 1a–b (PDF) <span aria-hidden="true">↗</span></a></figcaption>
             </figure>
             <div class="ha-method-copy">
-
               <h2 id="framework-heading">How HistAgent works</h2>
-              <p>HistAgent couples a visual-omics foundation model with a spatial agentic module to connect local and contextual H&amp;E morphology with question-driven analysis of local tissue states.</p>
-              <ul class="ha-method-list">
-                <li><strong>Local and contextual H&amp;E</strong><p>The foundation model jointly encodes a selected tissue location and its surrounding tissue context.</p></li>
-                <li><strong>Spatial molecular analysis</strong><p>HistAgent recovers spatial biological findings and supports standard ST analyses from routine histology.</p></li>
-                <li><strong>Interactive biological analysis</strong><p>The spatial agentic module selects and integrates question-relevant molecular and spatial evidence across multiple turns.</p></li>
-                <li><strong>Cross-scale applications</strong><p>HistAgent extends from spot-level analysis to whole-slide clinical prediction and retrieval from a measured ST evidence bank.</p></li>
-              </ul>
+              <p>HistAgent reads an H&amp;E image at two scales: the selected spot and the tissue around it. It predicts the 50 highest-ranked genes for that spot and uses the ranking to build an evidence card for follow-up questions.</p>
+              <p>The model learns the relationship between tissue morphology and gene expression from paired histology and spatial transcriptomics data in human and mouse tissues. A second training corpus pairs evidence cards with questions about the tissue.</p>
             </div>
           </div>
         </section>
