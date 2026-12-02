@@ -294,3 +294,33 @@
   .histagent-page .ha-workspace-heading strong { font:500 20px/1.15 var(--ha-title-face); }
   .histagent-page #tissue-map-title { font-size:22px; }
 }
+
+/* Let the image take the height left after the controls and status, so that
+   selecting a spot never moves the generate action below the desktop fold. */
+@media (min-width:1100px) and (min-height:600px) {
+  body.histagent-page { display:grid; height:100dvh; grid-template-rows:auto minmax(0,1fr); }
+  .histagent-page :is(.atlas-main,.histagent-product,.histagent-workspace) { height:100%; min-height:0; }
+  .histagent-page .histagent-workspace { grid-template-rows:minmax(0,1fr); align-items:stretch; }
+  .histagent-page .histagent-controls { overflow-y:auto; }
+  .histagent-page #histagent-settings > summary { padding:11px 0; font-size:14px; }
+  .histagent-page .atlas-panel-heading { padding-bottom:10px; }
+  .histagent-page .histagent-upload { min-height:55px; padding:8px; }
+  .histagent-page .histagent-example-button { margin-bottom:8px; }
+  .histagent-page .atlas-field { margin-bottom:9px; gap:3px; }
+  .histagent-page .atlas-field select { height:31px; min-height:31px; }
+  .histagent-page :is(.atlas-field select,.histagent-unit-input input,.atlas-chat-form textarea,.histagent-upload strong,.histagent-generate) { font-size:13px; }
+  .histagent-page .histagent-parameter-grid { margin-top:10px; }
+  .histagent-page .histagent-selected-spot { margin-top:12px; padding-top:12px; }
+  .histagent-page .histagent-tissue-panel { padding:12px 16px; grid-template-rows:auto minmax(0,1fr) auto auto; }
+  .histagent-page #tissue-map-title { font-size:clamp(20px,1.6vw,26px); }
+  .histagent-page .histagent-tissue-stage { height:100%; min-height:0; }
+  .histagent-page .histagent-selection-summary { margin-top:8px; padding-top:8px; }
+  .histagent-page .histagent-generate { min-height:36px; min-width:0; padding:7px 11px; }
+  .histagent-page .histagent-run-feedback { margin-top:6px; padding-top:5px; }
+  .histagent-page .histagent-results { min-height:0; overflow:auto; }
+  .histagent-page .histagent-chat-section { min-height:0; padding:16px; }
+  .histagent-page .ha-chat-welcome { padding:18px 8px; }
+  .histagent-page .ha-chat-welcome h3 { font-size:clamp(20px,1.52vw,25px); }
+  .histagent-page .ha-chat-welcome p { font-size:14px; line-height:1.5; }
+  .histagent-page .atlas-chat-form textarea { min-height:76px; }
+}
