@@ -78,6 +78,7 @@ let currentEvidence = null;
 let chatHistory = [];
 let evidenceSpotKey = "";
 let isDefaultExample = true;
+let sourceRevision = 0;
 let exampleManifest = null;
 let viewerZoom = 1;
 let viewerPanX = 0;
@@ -907,6 +908,26 @@ async function submitChat(message, appendUser = true) {
   }
 }
 
+async function loadExampleManifest() {
+  if (!exampleManifest) {
+    const response = await fetch(EXAMPLE_MANIFEST_URL);
+    if (!response.ok) {
+      throw new Error(`Could not load the example spot manifest (${response.status})`);
+    }
+    exampleManifest = await response.json();
+    if (!Array.isArray(exampleManifest.spots) || !exampleManifest.spots.length) {
+      throw new Error("The example spot manifest contains no tissue spots");
+    }
+  }
+}
+
+async function isExampleImage(file) {
+  if (file.size !== 2514500 || !globalThis.crypto?.subtle) return false;
+  const digest = await crypto.subtle.digest("SHA-256", await file.arrayBuffer());
+  const hex = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
+  return hex === "9536c3c64f21e1bbdde6d73df5e3eee4932f6bf3108caffc52ca7ed55bc83e23";
+}
+
 async function setSourceImage(file) {
   if (!file) return;
   if (file.size > 25 * 1024 * 1024) {
@@ -917,17 +938,32 @@ async function setSourceImage(file) {
     setStatus("Choose a PNG, JPEG or WebP tissue image.", true);
     return;
   }
+  const revision = ++sourceRevision;
+  let matchedExample = false;
+  try {
+    if (await isExampleImage(file)) {
+      await loadExampleManifest();
+      matchedExample = true;
+    }
+  } catch {
+    // A locally readable image can still use the ordinary upload workflow.
+  }
+  if (revision !== sourceRevision) return;
   if (sourceUrl.startsWith("blob:")) URL.revokeObjectURL(sourceUrl);
   sourceFile = file;
   sourceUrl = URL.createObjectURL(file);
   sourceLabel = file.name || "Uploaded tissue image";
-  isDefaultExample = false;
-  mppInput.readOnly = false;
-  mppInput.value = "0.50";
+  isDefaultExample = matchedExample;
+  mppInput.readOnly = matchedExample;
+  mppInput.value = matchedExample ? Number(exampleManifest.mpp).toFixed(4) : "0.50";
+  if (matchedExample) {
+    speciesInput.value = exampleManifest.species;
+    organInput.value = exampleManifest.organ;
+  }
   tissueImage.src = sourceUrl;
   clearSpotSelection();
   setWorkflowStep("image");
-  setStatus("Image loaded. Select its scale and choose a spot.");
+  setStatus(matchedExample ? "Example image loaded with its Visium coordinates." : "Image loaded. Select its scale and choose a spot.");
 }
 
 async function loadAtlasImageQuery() {
@@ -964,16 +1000,9 @@ async function loadAtlasImageQuery() {
 async function resetExample() {
   clearSpotSelection();
   setStatus("Loading the GSM5924036 example and its official Visium coordinates.");
-  if (!exampleManifest) {
-    const response = await fetch(EXAMPLE_MANIFEST_URL);
-    if (!response.ok) {
-      throw new Error(`Could not load the example spot manifest (${response.status})`);
-    }
-    exampleManifest = await response.json();
-    if (!Array.isArray(exampleManifest.spots) || !exampleManifest.spots.length) {
-      throw new Error("The example spot manifest contains no tissue spots");
-    }
-  }
+  const revision = ++sourceRevision;
+  await loadExampleManifest();
+  if (revision !== sourceRevision) return;
   if (sourceUrl.startsWith("blob:")) URL.revokeObjectURL(sourceUrl);
   sourceFile = null;
   sourceUrl = exampleManifest.image_url;

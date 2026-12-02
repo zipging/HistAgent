@@ -231,7 +231,7 @@
   .histagent-page .histagent-tissue-panel { grid-area:slide; min-height:0; grid-template-rows:auto auto auto; padding:16px clamp(16px,2vw,28px); }
   .histagent-page .histagent-tissue-stage { height:min(72dvh,68vw); min-height:470px; }
   .histagent-page .histagent-tissue-header { min-height:0; margin-bottom:12px; flex-wrap:wrap; row-gap:4px; }
-  .histagent-page .histagent-controls { grid-area:setup; align-self:stretch; padding:0 16px; border:0; border-right:1px solid var(--ha-line); }
+  .histagent-page .histagent-controls { grid-area:setup; align-self:stretch; padding:0 16px; border:0; }
   #histagent-settings > summary { display:list-item; padding:16px 0; cursor:pointer; color:#194e3b; font:600 16px/1.4 var(--sans); }
   #histagent-settings[open] { padding-bottom:20px; }
   .histagent-page .histagent-results { grid-area:results; height:auto; min-height:470px; overflow:visible; border:0; }
