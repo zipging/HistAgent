@@ -205,6 +205,19 @@ if (compactSettings) {
   compactSettings.addEventListener("change", ({ matches }) => { imageSettings.open = !matches; });
 }
 
+const imageViewButton = document.querySelector("#ha-view-image");
+const evidenceViewButton = document.querySelector("#ha-view-evidence");
+
+function showSpotView(showEvidence) {
+  evidencePanel.hidden = !showEvidence;
+  tissueStage.style.visibility = showEvidence ? "hidden" : "";
+  imageViewButton.setAttribute("aria-pressed", String(!showEvidence));
+  evidenceViewButton.setAttribute("aria-pressed", String(showEvidence));
+}
+
+imageViewButton.addEventListener("click", () => showSpotView(false));
+evidenceViewButton.addEventListener("click", () => showSpotView(true));
+
 function updateCardActions() {
   const label = inferencePending ? pendingButtonLabel : currentEvidence ? "Regenerate evidence card" : "Generate evidence card";
   generateButton.disabled = inferencePending || !selectedSpot;
@@ -549,7 +562,8 @@ function clearEvidenceForSelection() {
   suggestedQuestions.open = true;
   conversationTitle.textContent = "Conversation";
   evidenceBadge.textContent = "Not generated";
-  if (evidencePanel) evidencePanel.open = false;
+  evidenceViewButton.disabled = true;
+  showSpotView(false);
   geneCount.textContent = "Awaiting HistAgent";
   geneList.replaceChildren();
   evidenceFields.innerHTML = `
@@ -681,7 +695,8 @@ function renderEvidence(evidence, badge = "Generated") {
   suggestedQuestions.open = false;
   conversationTitle.textContent = "Ask about this spot";
   evidenceBadge.textContent = genes.length ? `${genes.length} ranked genes` : badge;
-  if (evidencePanel) evidencePanel.open = false;
+  evidenceViewButton.disabled = false;
+  showSpotView(true);
   geneCount.textContent = `Top ${Math.min(20, genes.length)} of ${genes.length}`;
   geneList.innerHTML = genes.slice(0, 20)
     .map((gene) => `<li><em>${escapeHtml(gene)}</em></li>`)
@@ -760,6 +775,7 @@ async function generateEvidence() {
   }
   const selection = captureSelection();
   inferenceAttempt += 1;
+  showSpotView(false);
   setBusy(true);
   showRunPhase("Checking availability", "Checking whether the model can accept this spot.", "Checking…");
   try {
@@ -1114,10 +1130,44 @@ spotGrid.addEventListener("keydown", (event) => {
   if (spot) selectSpot(spot);
 });
 
-window.addEventListener("resize", () => {
+const divider = document.querySelector("#ha-pane-divider");
+const workspace = document.querySelector(".histagent-workspace");
+let chatWidth = 39;
+let drag = null;
+
+function sizeConversation(percent) {
+  chatWidth = Math.min(48, Math.max(30, percent));
+  workspace.style.setProperty("--chat-width", chatWidth + "%");
+  divider.setAttribute("aria-valuenow", String(Math.round(chatWidth)));
+  divider.setAttribute("aria-valuetext", Math.round(chatWidth) + "% conversation width");
+}
+
+divider.addEventListener("pointerdown", event => {
+  if (event.button !== 0 || drag) return;
+  drag = { id: event.pointerId, x: event.clientX, start: chatWidth };
+  divider.setPointerCapture(event.pointerId);
+});
+divider.addEventListener("pointermove", event => {
+  if (drag?.id !== event.pointerId) return;
+  sizeConversation(drag.start + 100 * (drag.x - event.clientX) / workspace.clientWidth);
+});
+divider.addEventListener("lostpointercapture", () => { drag = null; });
+divider.addEventListener("keydown", event => {
+  const sizes = { ArrowLeft: chatWidth + 2, ArrowRight: chatWidth - 2, Home: 30, End: 48 };
+  if (!Object.hasOwn(sizes, event.key)) return;
+  event.preventDefault();
+  sizeConversation(sizes[event.key]);
+});
+
+function redrawViewer() {
   applyViewerTransform();
   renderSpots();
-});
+}
+if (typeof ResizeObserver === "function") {
+  new ResizeObserver(redrawViewer).observe(tissueStage);
+} else {
+  window.addEventListener("resize", redrawViewer);
+}
 generateButton.addEventListener("click", generateEvidence);
 
 atlasAction.addEventListener("click", () => {

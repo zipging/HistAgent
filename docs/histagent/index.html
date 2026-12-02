@@ -14,7 +14,7 @@
     <link rel="stylesheet" href="/assets/design-system.css?v=20261114-figure2-logo1">
     <link rel="stylesheet" href="/assets/editorial.css?v=20261114-lighttable">
     <link rel="stylesheet" href="/assets/product-shell.css?v=20261201white">
-    <link rel="stylesheet" href="/assets/agent-workspace.css?v=20261202conversation">
+    <link rel="stylesheet" href="/assets/agent-workspace.css?v=20261202split">
   </head>
   <body class="atlas-page histagent-page ha-product-site">
     <a class="skip-link" href="#histagent-workbench">Skip to HistAgent</a>
@@ -143,23 +143,49 @@
               <div class="ha-map-meta"><span id="histagent-spot-count">Loading Visium spots…</span></div>
             </header>
 
-            <div class="histagent-tissue-stage" id="histagent-tissue-stage">
-              <div class="histagent-tissue-layer" id="histagent-tissue-layer">
-                <img id="histagent-tissue-image" src="/assets/gsm5924036.jpg" alt="GSM5924036 H&amp;E tissue image with selectable 55 micrometre Visium spots">
-                <canvas class="histagent-spot-grid" id="histagent-spot-grid" tabindex="0" aria-label="Selectable Visium spots. Click, tap or use the arrow keys to choose a spot."></canvas>
-                <div class="histagent-context-ring" id="histagent-context-ring" aria-hidden="true"></div>
+            <div class="ha-center-views" role="group" aria-label="Inspect the selected spot">
+              <button type="button" id="ha-view-image" aria-controls="histagent-tissue-stage" aria-pressed="true">Tissue image</button>
+              <button type="button" id="ha-view-evidence" aria-controls="histagent-evidence-panel" aria-pressed="false" disabled>Spot evidence</button>
+            </div>
+            <div class="ha-reading-surface">
+              <div class="histagent-tissue-stage" id="histagent-tissue-stage">
+                <div class="histagent-tissue-layer" id="histagent-tissue-layer">
+                  <img id="histagent-tissue-image" src="/assets/gsm5924036.jpg" alt="GSM5924036 H&amp;E tissue image with selectable 55 micrometre Visium spots">
+                  <canvas class="histagent-spot-grid" id="histagent-spot-grid" tabindex="0" aria-label="Selectable Visium spots. Click, tap or use the arrow keys to choose a spot."></canvas>
+                  <div class="histagent-context-ring" id="histagent-context-ring" aria-hidden="true"></div>
+                </div>
+                <div class="atlas-map-tools histagent-map-tools" aria-label="Tissue image zoom controls">
+                  <button id="histagent-zoom-in" type="button" aria-label="Zoom in" title="Zoom in">+</button>
+                  <button id="histagent-zoom-out" type="button" aria-label="Zoom out" title="Zoom out">−</button>
+                  <button id="histagent-zoom-reset" type="button" aria-label="Reset zoom" title="Reset zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button>
+                </div>
+                <div class="atlas-scale"><span></span>1 mm</div>
+                <div class="histagent-stage-loading" id="histagent-stage-loading" hidden>
+                  <span></span>
+                  <strong id="histagent-stage-title">Checking availability</strong>
+                  <small id="histagent-stage-description">Checking whether the model can accept this spot.</small>
+                </div>
               </div>
-              <div class="atlas-map-tools histagent-map-tools" aria-label="Tissue image zoom controls">
-                <button id="histagent-zoom-in" type="button" aria-label="Zoom in" title="Zoom in">+</button>
-                <button id="histagent-zoom-out" type="button" aria-label="Zoom out" title="Zoom out">−</button>
-                <button id="histagent-zoom-reset" type="button" aria-label="Reset zoom" title="Reset zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button>
-              </div>
-              <div class="atlas-scale"><span></span>1 mm</div>
-              <div class="histagent-stage-loading" id="histagent-stage-loading" hidden>
-                <span></span>
-                <strong id="histagent-stage-title">Checking availability</strong>
-                <small id="histagent-stage-description">Checking whether the model can accept this spot.</small>
-              </div>
+              <section id="histagent-evidence-panel" class="atlas-ranked-section histagent-evidence-section" aria-label="Spot evidence card" tabindex="0" hidden>
+                <header class="atlas-results-header">
+                  <div><h2>Spot evidence card</h2><span id="histagent-evidence-badge"></span></div>
+                  <div class="histagent-evidence-actions">
+                    <button id="histagent-atlas-action" type="button" hidden>Retrieve in Atlas</button>
+                  </div>
+                </header>
+
+                <div class="histagent-readout">
+                  <div class="histagent-evidence-heading">
+                    <strong>Ranked molecular readout</strong>
+                    <span id="histagent-gene-count">Awaiting HistAgent</span>
+                  </div>
+                  <ol class="histagent-gene-list" id="histagent-gene-list"></ol>
+                </div>
+
+                <div class="histagent-evidence-fields" id="histagent-evidence-fields">
+                  <div class="histagent-evidence-empty">Select a real 55 µm Visium spot and analyze it with HistAgent.</div>
+                </div>
+              </section>
             </div>
 
             <div class="histagent-run-feedback">
@@ -171,30 +197,11 @@
             </div>
           </section>
 
-          <aside id="histagent-results" data-ready="false" class="atlas-results histagent-results" aria-label="Spot evidence and analysis">
-            <details class="ha-evidence-panel" id="histagent-evidence-panel">
-              <summary><span class="ha-evidence-label"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 3h7l3 3v11H5zM11 3v4h4M8 10h4m-4 3h4"/></svg>Spot evidence</span><span id="histagent-evidence-badge">Not generated</span><span class="ha-disclosure-chevron" aria-hidden="true"></span></summary>
-            <section class="atlas-ranked-section histagent-evidence-section">
-              <header class="atlas-results-header">
-                <h2>Spot evidence card</h2>
-                <div class="histagent-evidence-actions">
-                  <button id="histagent-atlas-action" type="button" hidden>Retrieve in Atlas</button>
-                </div>
-              </header>
+          <div id="ha-pane-divider" role="separator" tabindex="0" aria-orientation="vertical"
+               aria-label="Resize conversation" aria-controls="histagent-results" aria-valuemin="30" aria-valuemax="48"
+               aria-valuenow="39" aria-valuetext="39% conversation width" title="Drag to resize, or use the left and right arrow keys"></div>
+          <aside id="histagent-results" data-ready="false" class="atlas-results histagent-results" aria-label="Conversation about the selected spot">
 
-              <div class="histagent-readout">
-                <div class="histagent-evidence-heading">
-                  <strong>Ranked molecular readout</strong>
-                  <span id="histagent-gene-count">Awaiting HistAgent</span>
-                </div>
-                <ol class="histagent-gene-list" id="histagent-gene-list"></ol>
-              </div>
-
-              <div class="histagent-evidence-fields" id="histagent-evidence-fields">
-                <div class="histagent-evidence-empty">Select a real 55 µm Visium spot and analyze it with HistAgent.</div>
-              </div>
-            </section>
-            </details>
 
             <section class="atlas-chat-section histagent-chat-section">
               <header class="atlas-results-header">
@@ -221,6 +228,6 @@
     </main>
 
     <script src="/assets/site.js?v=20260729bio1"></script>
-    <script type="module" src="/assets/histagent-workbench.js?v=20261202conversation"></script>
+    <script type="module" src="/assets/histagent-workbench.js?v=20261202split"></script>
   </body>
 </html>
