@@ -31,9 +31,6 @@ const spotId = document.querySelector("#selected-spot-id");
 const selectedCoordinates = document.querySelector("#histagent-selected-coordinates");
 const localPreview = document.querySelector("#histagent-local-preview");
 const contextPreview = document.querySelector("#histagent-context-preview");
-const imageName = document.querySelector("#histagent-image-name");
-const imageMeta = document.querySelector("#histagent-image-meta");
-const selectionBadge = document.querySelector("#histagent-selection-badge");
 const runStatus = document.querySelector("#histagent-run-status");
 const evidenceBadge = document.querySelector("#histagent-evidence-badge");
 const evidencePanel = document.querySelector("#histagent-evidence-panel");
@@ -197,12 +194,9 @@ async function checkInitialServiceAvailability() {
   }
 }
 
-const chatWelcome = document.querySelector("#histagent-chat-welcome");
-const chatGenerateButton = document.querySelector("#histagent-chat-generate");
-const cardHint = document.querySelector("#histagent-card-hint");
 
-const mobileGenerate = document.querySelector("#histagent-mobile-generate");
 const resultsPane = document.querySelector("#histagent-results");
+const suggestedQuestions = document.querySelector(".ha-chat-prompts");
 const conversationTitle = document.querySelector("#histagent-conversation-title");
 const imageSettings = document.querySelector("#histagent-settings");
 const compactSettings = window.matchMedia?.("(max-width: 760px)");
@@ -213,16 +207,8 @@ if (compactSettings) {
 
 function updateCardActions() {
   const label = inferencePending ? pendingButtonLabel : currentEvidence ? "Regenerate evidence card" : "Generate evidence card";
-  for (const button of [generateButton, chatGenerateButton, mobileGenerate]) {
-    button.disabled = inferencePending || !selectedSpot;
-    button.textContent = label;
-  }
-
-  cardHint.textContent = inferencePending
-    ? "Preparing the card for your selected spot. You can ask a question here when it’s ready."
-    : selectedSpot
-      ? "Generate the ranked gene list for this spot, then ask questions about the results."
-      : "Select a tissue spot to get started.";
+  generateButton.disabled = inferencePending || !selectedSpot;
+  generateButton.textContent = label;
 }
 
 function showRunPhase(title, message, buttonLabel) {
@@ -230,7 +216,6 @@ function showRunPhase(title, message, buttonLabel) {
   updateCardActions();
   document.querySelector("#histagent-stage-title").textContent = title;
   document.querySelector("#histagent-stage-description").textContent = message;
-  cardHint.textContent = message;
   setStatus(message);
 }
 
@@ -545,7 +530,6 @@ function clearSpotSelection() {
   spotId.textContent = "No spot selected";
   spotCount.textContent = "0 sampling spots";
   selectedCoordinates.textContent = "Select a tissue spot to view its coordinates.";
-  selectionBadge.textContent = "No spot selected";
   localPreview.removeAttribute("src");
   contextPreview.removeAttribute("src");
   localPreview.hidden = true;
@@ -562,9 +546,8 @@ function clearEvidenceForSelection() {
   currentEvidence = null;
   evidenceSpotKey = "";
   resultsPane.dataset.ready = "false";
+  suggestedQuestions.open = true;
   conversationTitle.textContent = "Conversation";
-  selectionBadge.textContent = !selectedSpot ? "No spot selected"
-    : isDefaultExample && selectedSpot.barcode === exampleManifest?.default_barcode ? "Example spot selected" : "Spot selected";
   evidenceBadge.textContent = "Not generated";
   if (evidencePanel) evidencePanel.open = false;
   geneCount.textContent = "Awaiting HistAgent";
@@ -575,10 +558,10 @@ function clearEvidenceForSelection() {
     </div>
   `;
   chatHistory = [];
-  chatLog.replaceChildren(chatWelcome);
+  chatLog.replaceChildren();
   updateCardActions();
-  chatInput.disabled = true;
-  chatInput.placeholder = "Generate an evidence card first";
+  chatInput.disabled = false;
+  chatInput.placeholder = "Draft a question about this spot…";
   chatButton.disabled = true;
   atlasAction.hidden = true;
 }
@@ -695,9 +678,10 @@ function renderEvidence(evidence, badge = "Generated") {
   const programs = evidence.display?.programs || Object.entries(evidence.pathway_evidence || {})
     .map(([label, support]) => ({ label, genes: Array.isArray(support) ? support : [] }));
   resultsPane.dataset.ready = "true";
+  suggestedQuestions.open = false;
   conversationTitle.textContent = "Ask about this spot";
   evidenceBadge.textContent = genes.length ? `${genes.length} ranked genes` : badge;
-  if (evidencePanel) evidencePanel.open = true;
+  if (evidencePanel) evidencePanel.open = false;
   geneCount.textContent = `Top ${Math.min(20, genes.length)} of ${genes.length}`;
   geneList.innerHTML = genes.slice(0, 20)
     .map((gene) => `<li><em>${escapeHtml(gene)}</em></li>`)
@@ -731,7 +715,7 @@ function renderEvidence(evidence, badge = "Generated") {
   chatLog.innerHTML = `
     <div class="atlas-message assistant">
       <span>HistAgent</span>
-      <p>The evidence card for ${escapeHtml(evidence.spot?.id || "the selected spot")} is ready. Ask about its ranked genes, cellular states, functional programs or surrounding context.</p>
+      <p>The evidence card for ${escapeHtml(evidence.spot?.id || "the selected spot")} is ready.${genes.length ? ` The highest-ranked genes are ${geneMarkup(genes.slice(0, 3))}.` : ""}</p>
     </div>
   `;
   setWorkflowStep("evidence");
@@ -819,7 +803,6 @@ async function generateEvidence() {
       source: "HistAgent ranked molecular readout"
     });
     renderEvidence(evidence, "Generated");
-    selectionBadge.textContent = "Evidence ready";
     setStatus(`${genes.length} ranked genes generated for ${selection.spot.id}.`);
   } catch (error) {
     console.error(error);
@@ -931,7 +914,6 @@ async function setSourceImage(file) {
   mppInput.readOnly = false;
   mppInput.value = "0.50";
   tissueImage.src = sourceUrl;
-  imageName.textContent = sourceLabel;
   clearSpotSelection();
   setWorkflowStep("image");
   setStatus("Image loaded. Select its scale and choose a spot.");
@@ -990,7 +972,6 @@ async function resetExample() {
   mppInput.readOnly = true;
   speciesInput.value = exampleManifest.species;
   organInput.value = exampleManifest.organ;
-  imageName.textContent = sourceLabel;
   if (tissueImage.getAttribute("src") === sourceUrl && tissueImage.complete) {
     onImageReady();
   } else {
@@ -1001,8 +982,6 @@ async function resetExample() {
 
 function onImageReady() {
   clearSpotSelection();
-  const dimensions = `${tissueImage.naturalWidth.toLocaleString()} × ${tissueImage.naturalHeight.toLocaleString()} px`;
-  imageMeta.textContent = `${dimensions} · ${Number(mppInput.value).toFixed(2)} µm/px`;
   tissueStage.style.setProperty(
     "--histagent-image-ratio",
     `${tissueImage.naturalWidth} / ${tissueImage.naturalHeight}`
@@ -1030,8 +1009,6 @@ exampleButton.addEventListener("click", () => {
 });
 tissueImage.addEventListener("load", onImageReady);
 mppInput.addEventListener("input", () => {
-  imageMeta.textContent =
-    `${tissueImage.naturalWidth.toLocaleString()} × ${tissueImage.naturalHeight.toLocaleString()} px · ${Number(mppInput.value).toFixed(2)} µm/px`;
   clearEvidenceForSelection();
   createSpots(false);
   if (selectedSpot) setStatus("Image scale changed. Regenerate evidence for the selected spot.");
@@ -1142,8 +1119,6 @@ window.addEventListener("resize", () => {
   renderSpots();
 });
 generateButton.addEventListener("click", generateEvidence);
-mobileGenerate.addEventListener("click", generateEvidence);
-chatGenerateButton.addEventListener("click", generateEvidence);
 
 atlasAction.addEventListener("click", () => {
   if (!currentEvidence) return;
@@ -1172,7 +1147,6 @@ chatInput.addEventListener("keydown", (event) => {
 
 document.querySelectorAll("#histagent-suggestions button").forEach((button) => {
   button.addEventListener("click", () => {
-    if (!currentEvidence) return;
     chatInput.value = button.textContent;
     chatInput.focus();
   });

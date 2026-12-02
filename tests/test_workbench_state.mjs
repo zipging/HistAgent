@@ -92,7 +92,7 @@ test("inference renders evidence only for its original, unchanged selection", as
   assert.equal(request.organ, "kidney");
   assert.equal(app.run("currentEvidence.spot.id"), "S001");
   assert.equal(app.run("currentEvidence.provenance.image_name"), "original.png");
-  assert.equal(app.node("#histagent-selection-badge").textContent, "Evidence ready");
+  assert.equal(app.node("#histagent-results").dataset.ready, "true");
   assert.equal(app.node("#histagent-generate").disabled, false);
 });
 
@@ -406,7 +406,8 @@ test("unavailable startup service leaves spot selection usable and chat evidence
   await app.run("checkInitialServiceAvailability()");
   assert.match(app.node("#histagent-run-status").textContent, /currently unavailable.*Image upload and spot selection remain available/);
   assert.equal(app.node("#histagent-generate").disabled, false);
-  assert.equal(app.node("#histagent-chat-input").disabled, true);
+  assert.equal(app.node("#histagent-chat-input").disabled, false);
+  assert.equal(app.run("chatButton.disabled"), true);
   assert.equal(app.run("selectedSpot.id"), "S001");
 });
 
@@ -508,7 +509,7 @@ test("explicit analysis waits for cold-start readiness then submits once", async
   await analysis;
   assert.equal(submissions, 1);
   assert.equal(app.node("#histagent-wait-example").hidden, true);
-  assert.equal(app.node("#histagent-selection-badge").textContent, "Evidence ready");
+  assert.equal(app.node("#histagent-results").dataset.ready, "true");
 });
 
 test("selection changes during cold start prevent a stale model submission", async () => {

@@ -59,11 +59,6 @@
 .histagent-page .histagent-map-tools button:focus-visible { outline: 2px solid var(--ha-plum); outline-offset: 3px; }
 .histagent-page .atlas-scale { right: 14px; bottom: 14px; border: 1px solid #eaecf0; border-radius: 4px; color: #58665d; font-size: 14px; }
 .histagent-page .atlas-scale span { border-color: #848d99; width: 28px; }
-.histagent-page .histagent-selection-summary { margin-top: 16px; gap: 12px; align-items: center; }
-.histagent-page .histagent-selection-summary strong { color: #596270; font-size: 14px; font-weight: 500; }
-.histagent-page .histagent-selection-summary div > span { margin-top: 2px; color: #58665d; font: 14px/1.7 var(--mono); }
-.histagent-page #histagent-selection-badge { flex-shrink: 0; padding: 4px 7px; border-radius: 4px; background: #e9edf3; color: #4f5e55; font-size: 14px; }
-.histagent-page #histagent-selection-badge.live { background: #e6efe6; color: #265840; }
 .histagent-page .histagent-run-status { min-height: 36px; margin: 12px 0 0; padding: 10px 0 0; border-color: #e2e5eb; color: #58665d; font-size: 14px; line-height: 1.5; }
 .histagent-page .histagent-run-status[data-error=true] { color: #a44e42; }
 .histagent-page .histagent-results { display: grid; height: 100%; min-height: 0; min-width: 0; grid-template-columns: minmax(0,1fr); grid-template-rows: auto minmax(0,1fr); grid-column: auto; border-left: 1px solid var(--ha-line); border-top: 0; background: #fff; overflow: hidden; }
@@ -98,10 +93,6 @@
 .histagent-page .histagent-chat-section h2 { font-size: 14px; font-weight: 500; letter-spacing: -.2px; }
 .histagent-page .histagent-chat-section .ha-conversation-context { padding: 0; border: 0; background: transparent; color: #58665d; font-family: var(--sans); font-size: 14px; }
 .histagent-page .atlas-chat { display: flex; flex-direction: column; min-height: 0; max-height: none; padding: 0 4px 0 0; overflow-y: auto; scrollbar-width: thin; }
-.ha-chat-welcome { margin: auto 0; padding: 32px 20px 46px; text-align: center; }
-.ha-chat-welcome img { display: block; width: 48px; height: 48px; object-fit: contain; margin: 0 auto 18px; }
-.ha-chat-welcome h3 { margin: 0 0 10px; color: #404958; font-size: 20px; font-weight: 450; line-height: 1.35; letter-spacing: -.5px; }
-.ha-chat-welcome p { max-width: 270px; margin: 0 auto; color: #58665d; font-size: 16px; line-height: 1.75; }
 .histagent-page .atlas-message { flex: 0 0 auto; margin-bottom: 25px; min-width: 0; }
 .histagent-page .atlas-message > span { display: flex; align-items: center; gap: 6px; margin: 0 0 9px; color: #58665d; font-family: var(--sans); font-size: 14px; font-weight: 400; letter-spacing: 0; }
 .histagent-page .atlas-message.assistant > span::before { width: 20px; height: 20px; background: url('/assets/histagent-figure2-logo.png') center / contain no-repeat; content: ''; }
@@ -162,10 +153,9 @@
   .ha-workspace-heading h1 { font-size: 16px; }
   .histagent-page .histagent-generate { width: auto; min-width: 0; min-height: 39px; padding: 9px 12px; font-size: 14px; }
   .histagent-page .histagent-workspace { grid-template-columns: minmax(0,1fr); }
-  .histagent-page .histagent-tissue-panel { grid-row: 1; min-height: 0; padding: 20px 16px 16px; grid-template-rows: auto auto auto auto; overflow: visible; }
+  .histagent-page .histagent-tissue-panel { grid-row: 1; min-height: 0; padding: 20px 16px 16px; grid-template-rows: auto auto auto; overflow: visible; }
   .histagent-page .histagent-tissue-stage { height: auto; min-height: 0; aspect-ratio: var(--histagent-image-ratio,1 / 1); }
   .histagent-page .histagent-tissue-header { min-height: 63px; }
-  .histagent-page .histagent-selection-summary { flex-wrap: wrap; gap: 7px; }
   .histagent-page .histagent-controls { grid-row: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; padding: 22px 18px; border-right: 0; border-bottom: 1px solid var(--ha-line); }
   .histagent-page .histagent-controls > :is(.atlas-panel-heading,.histagent-upload,.histagent-example-button,.histagent-parameter-grid,.histagent-selected-spot) { grid-column: 1/-1; }
   .histagent-page .histagent-controls .atlas-field select { min-height: 44px; }
@@ -180,36 +170,24 @@
   .histagent-page .atlas-chat { max-height: 500px; }
   .histagent-page .atlas-chat-form textarea { font-size: 16px; }
   .histagent-page .atlas-chat-form button { width: 36px; height: 36px; }
-  .ha-chat-welcome { padding: 35px 20px 50px; }
 }
 
-.histagent-page .ha-chat-welcome .histagent-generate { margin-top: 16px; min-height: 42px; }
 
 /* Keep the selected spot and its primary action together. */
-#histagent-mobile-generate, #histagent-settings > summary { display: none; }
-.histagent-page #histagent-selection-badge { display: block; padding: 0; border: 0; background: none; color: #263528; font-size: 15px; font-weight: 600; }
-.histagent-selection-summary > div { min-width: 0; }
-.histagent-page #histagent-image-name { font-family: var(--sans); line-height: 1.4; }
+#histagent-settings > summary { display: none; }
 .ha-map-meta #histagent-spot-count { font: 14px/1.5 var(--mono); color: #58665d; }
 .ha-map-meta { text-align: right; display: grid; gap: 4px; justify-items: end; }
-.histagent-page .ha-chat-welcome .histagent-generate { min-width: 0; background: transparent; border-color: #b6c8b9; color: #285942; box-shadow: none; }
-.histagent-page .ha-chat-welcome .histagent-generate:hover { background: #eaf0e9; }
-.histagent-results[data-ready=false] :is(.ha-evidence-panel,.atlas-chat-form,.ha-chat-prompts) { display: none; }
+.histagent-results[data-ready=false] .ha-evidence-panel { display: none; }
 .histagent-page .histagent-results[data-ready=false] { grid-template-rows: minmax(0,1fr); }
 .histagent-page .histagent-results[data-ready=true] #histagent-evidence-badge { font: 600 15px var(--sans); color: #263528; }
 .histagent-page .histagent-results[data-ready=true] #histagent-conversation-title { font-size: 18px; }
 @media (max-width:760px) {
-  #histagent-mobile-generate { display: inline-block; }
   .histagent-page .histagent-results { grid-row: 3; }
   .histagent-page .histagent-controls { grid-row: 1; display: block; padding: 4px 16px; }
   .histagent-page .histagent-tissue-panel { grid-row: 2; }
   #histagent-settings > summary { display: list-item; padding: 10px 0; font-weight: 600; cursor: pointer; scroll-margin-top: 80px; }
   #histagent-settings[open] > summary { margin-bottom: 16px; }
   .histagent-page .histagent-results[data-ready=false], .histagent-page .histagent-results[data-ready=false] .histagent-chat-section { min-height: 0; }
-  .histagent-page .histagent-selection-summary { align-items: center; }
-  .histagent-page .histagent-selection-summary > div { flex: 1 1 165px; }
-  .histagent-page .histagent-selection-summary .histagent-generate { flex: 0 0 auto; }
-  .histagent-page .histagent-results[data-ready=false] .ha-chat-welcome { padding-block: 10px 24px; }
 }
 
 /* Scientific workspaces use broad image fields and compact indexing type. */
@@ -230,10 +208,6 @@
   .histagent-page .atlas-map-header h2 { font-size: 21px; }
 }
 
-.histagent-page .histagent-selection-summary { border-top: 1px solid #c5cec2; padding-top: 12px; }
-.histagent-page .histagent-selection-summary #histagent-selection-badge { color: #204e38; }
-.histagent-page .ha-chat-welcome h3 { font: 400 clamp(24px, 1.9vw, 31px)/1.16 var(--ha-title-face); letter-spacing: -.035em; }
-.histagent-page .ha-chat-welcome p { margin-top: 12px; }
 .histagent-page .histagent-controls > details > a { color: #255640; display: inline-block; margin-bottom: 12px; font-size: 15px; }
 .histagent-page .histagent-generate:disabled { opacity: .57; }
 .histagent-run-feedback { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 12px; margin-top: 12px; padding-top: 9px; border-top: 1px solid #d4dace; }
@@ -247,7 +221,6 @@
 .histagent-page :is(.atlas-field select,.histagent-unit-input input,.atlas-chat-form textarea) { font-size:16px; }
 .histagent-page .ha-map-meta { min-width:0; }
 .histagent-page .atlas-field,.histagent-page .histagent-controls { min-width:0; }
-.histagent-page .histagent-selection-summary > div { overflow-wrap:anywhere; }
 @media(min-width:761px) {
   .histagent-page .histagent-workspace {
     height:auto; min-height:0; overflow:visible; align-items:start;
@@ -255,7 +228,7 @@
     grid-template-rows:auto;
     grid-template-areas:"setup slide results";
   }
-  .histagent-page .histagent-tissue-panel { grid-area:slide; min-height:0; grid-template-rows:auto auto auto auto; padding:16px clamp(16px,2vw,28px); }
+  .histagent-page .histagent-tissue-panel { grid-area:slide; min-height:0; grid-template-rows:auto auto auto; padding:16px clamp(16px,2vw,28px); }
   .histagent-page .histagent-tissue-stage { height:min(72dvh,68vw); min-height:470px; }
   .histagent-page .histagent-tissue-header { min-height:0; margin-bottom:12px; flex-wrap:wrap; row-gap:4px; }
   .histagent-page .histagent-controls { grid-area:setup; align-self:stretch; padding:0 16px; border:0; border-right:1px solid var(--ha-line); }
@@ -267,12 +240,10 @@
 }
 @media(max-width:760px) {
   .histagent-page .histagent-tissue-panel { padding:14px 8px; }
-  .histagent-page .histagent-selection-summary { padding-inline:5px; }
   .histagent-page .histagent-tissue-header { flex-wrap:wrap; gap:8px; padding:0 5px 12px; }
   .histagent-page .ha-map-meta { width:100%; display:flex; justify-content:space-between; align-items:center; gap:12px; }
   .histagent-page .histagent-product-bar { padding-inline:12px; gap:6px; }
   .histagent-page .ha-workspace-heading h1 { font-size:20px; }
-  .histagent-page #histagent-mobile-generate { padding:8px; }
   .histagent-page .ha-chat-prompts summary,.histagent-page .atlas-results-header,.histagent-page .ha-evidence-panel > summary { flex-wrap:wrap; }
 }
 @media(min-width:761px) and (max-width:1099px) {
@@ -311,17 +282,13 @@
   .histagent-page :is(.atlas-field select,.histagent-unit-input input,.atlas-chat-form textarea,.histagent-upload strong,.histagent-generate) { font-size:13px; }
   .histagent-page .histagent-parameter-grid { margin-top:10px; }
   .histagent-page .histagent-selected-spot { margin-top:12px; padding-top:12px; }
-  .histagent-page .histagent-tissue-panel { padding:12px 16px; grid-template-rows:auto minmax(0,1fr) auto auto; }
+  .histagent-page .histagent-tissue-panel { padding:12px 16px; grid-template-rows:auto minmax(0,1fr) auto; }
   .histagent-page #tissue-map-title { font-size:clamp(20px,1.6vw,26px); }
   .histagent-page .histagent-tissue-stage { height:100%; min-height:0; }
-  .histagent-page .histagent-selection-summary { margin-top:8px; padding-top:8px; }
   .histagent-page .histagent-generate { min-height:36px; min-width:0; padding:7px 11px; }
   .histagent-page .histagent-run-feedback { margin-top:6px; padding-top:5px; }
   .histagent-page .histagent-results { min-height:0; overflow:auto; }
   .histagent-page .histagent-chat-section { min-height:0; padding:16px; }
-  .histagent-page .ha-chat-welcome { padding:18px 8px; }
-  .histagent-page .ha-chat-welcome h3 { font-size:clamp(20px,1.52vw,25px); }
-  .histagent-page .ha-chat-welcome p { font-size:14px; line-height:1.5; }
   .histagent-page .atlas-chat-form textarea { min-height:76px; }
 }
 
@@ -341,12 +308,10 @@
 .histagent-page .ha-spot-inspector .histagent-crop-pair figure { border:0; border-radius:0; }
 .histagent-page .ha-spot-inspector .histagent-crop-pair figcaption { padding:5px 0 0; text-align:left; }
 .histagent-page .ha-spot-inspector p { margin:5px 0 0; font:13px/1.4 var(--mono); }
-.histagent-page .histagent-results { grid-template-rows:auto auto minmax(0,1fr); }
-.histagent-page .histagent-results[data-ready=false] { grid-template-rows:auto minmax(0,1fr); }
-.histagent-page .histagent-results[data-ready=false] .atlas-results-header { display:none; }
-.histagent-page .histagent-results[data-ready=false] .histagent-chat-section { display:block; }
-.histagent-page .histagent-results[data-ready=false] .ha-chat-welcome { text-align:left; margin:0; padding:0; }
-.ha-chat-welcome p { margin-inline:0; }
+.histagent-page .histagent-results { grid-template-rows:auto minmax(0,1fr); }
+.histagent-page .histagent-results[data-ready=false] { grid-template-rows:minmax(0,1fr); }
+
+
 @media(min-width:1100px) and (min-height:600px) {
   .histagent-page .histagent-results { border-left:1px solid var(--ha-line); }
   .histagent-page .histagent-results[data-ready=true] .ha-evidence-panel[open] { max-height:28dvh; }
@@ -356,3 +321,31 @@
 .histagent-page .histagent-parameter-grid { grid-template-columns:1fr; padding-top:12px; border-top:1px solid var(--ha-line); }
 .histagent-page .histagent-parameter-grid > :is(label,div) { grid-template-columns:minmax(0,1fr) minmax(112px,1.15fr); align-items:center; }
 .histagent-page .histagent-parameter-grid > div > strong { min-height:0; padding:0; border:0; background:transparent; text-align:left; font-weight:500; }
+
+.histagent-page .histagent-run-feedback { align-items:center; }
+
+.histagent-page .ha-spot-inspector { padding:14px 0 0; border:0; border-top:1px solid var(--ha-line); margin-top:14px; }
+.histagent-page .ha-spot-inspector .histagent-crop-pair { grid-template-columns:repeat(2,minmax(0,1fr)); max-width:200px; }
+.histagent-page .ha-spot-inspector .histagent-crop-pair figcaption { font-size:13px; }
+.histagent-page #histagent-conversation-title { font:400 clamp(21px,1.8vw,28px)/1.2 var(--ha-title-face); }
+.histagent-page .histagent-chat-section { display:grid; grid-template-rows:auto minmax(0,1fr) auto auto; }
+.histagent-page .ha-draft-hint { display:none; }
+.histagent-page .histagent-results[data-ready=false] .ha-draft-hint { display:block; align-self:start; margin:0; max-width:35ch; font:16px/1.55 var(--sans); color:#55645c; }
+.histagent-page .histagent-results[data-ready=false] .atlas-chat { display:none; }
+.histagent-page .atlas-chat { max-height:none; }
+@media(min-width:1100px) {
+  .histagent-page .histagent-workspace { grid-template-columns:clamp(215px,18vw,268px) minmax(0,1fr) minmax(370px,39%); }
+  .histagent-page .histagent-chat-section { padding:clamp(16px,1.8vw,28px); }
+  .histagent-page .histagent-results[data-ready=true] .ha-evidence-panel[open] { max-height:34dvh; }
+}
+@media(max-width:1099px) {
+  .histagent-page .histagent-results .histagent-chat-section { min-height:300px; }
+  .histagent-page .histagent-results[data-ready=true] .atlas-chat { max-height:55dvh; }
+}
+
+.histagent-page .histagent-results[data-ready=false] .histagent-chat-section {
+  grid-template-rows:auto auto minmax(0,1fr) auto;
+}
+.histagent-page .histagent-results[data-ready=false] .ha-chat-prompts {
+  align-self:start; margin:18px 0;
+}

@@ -14,7 +14,7 @@
     <link rel="stylesheet" href="/assets/design-system.css?v=20261114-figure2-logo1">
     <link rel="stylesheet" href="/assets/editorial.css?v=20261114-lighttable">
     <link rel="stylesheet" href="/assets/product-shell.css?v=20261201white">
-    <link rel="stylesheet" href="/assets/agent-workspace.css?v=20261202specimen">
+    <link rel="stylesheet" href="/assets/agent-workspace.css?v=20261202conversation">
   </head>
   <body class="atlas-page histagent-page ha-product-site">
     <a class="skip-link" href="#histagent-workbench">Skip to HistAgent</a>
@@ -38,10 +38,6 @@
       <section class="atlas-product histagent-product" aria-label="HistAgent image analysis workbench">
         <header class="atlas-product-bar histagent-product-bar">
           <div class="ha-workspace-heading"><strong>HistAgent Workbench</strong></div>
-
-          <button class="histagent-generate" id="histagent-mobile-generate" type="button" disabled>
-            Generate evidence card
-          </button>
         </header>
 
         <div class="histagent-workspace">
@@ -116,6 +112,21 @@
                   <strong>55 µm</strong>
                 </div>
               </div>
+              <details class="histagent-selected-spot ha-spot-inspector">
+                <summary>Selected spot views</summary>
+                <b id="selected-spot-id">Loading…</b>
+                <div class="histagent-crop-pair">
+                  <figure>
+                    <img id="histagent-local-preview" alt="Local H&amp;E view for the selected spot">
+                    <figcaption>Local · 55 µm</figcaption>
+                  </figure>
+                  <figure>
+                    <img id="histagent-context-preview" alt="Contextual H&amp;E view around the selected spot">
+                    <figcaption>Context · 220 µm</figcaption>
+                  </figure>
+                </div>
+                <p id="histagent-selected-coordinates">Loading official Visium coordinates…</p>
+              </details>
             </details>
           </aside>
 
@@ -151,16 +162,8 @@
               </div>
             </div>
 
-            <div class="atlas-retrieved-summary histagent-selection-summary">
-              <div>
-                <strong id="histagent-selection-badge">Loading tissue…</strong>
-                <span id="histagent-image-name">Human clear-cell renal cell carcinoma · GSM5924036</span>
-                <span id="histagent-image-meta">2,000 × 1,988 px · 3.32 µm/px</span>
-              </div>
-              <button class="histagent-generate" id="histagent-generate" type="button" disabled>Generate evidence card</button>
-            </div>
-
             <div class="histagent-run-feedback">
+              <button class="histagent-generate" id="histagent-generate" type="button" disabled>Generate evidence card</button>
               <p class="histagent-run-status" id="histagent-run-status" role="status" aria-live="polite">
               Select a spot and generate its evidence card to start a conversation.
               </p>
@@ -169,22 +172,7 @@
           </section>
 
           <aside id="histagent-results" data-ready="false" class="atlas-results histagent-results" aria-label="Spot evidence and analysis">
-            <details class="histagent-selected-spot ha-spot-inspector" name="spot-inspector" open>
-              <summary>Selected spot views</summary>
-              <b id="selected-spot-id">Loading…</b>
-              <div class="histagent-crop-pair">
-                <figure>
-                  <img id="histagent-local-preview" alt="Local H&amp;E view for the selected spot">
-                  <figcaption>Local · 55 µm</figcaption>
-                </figure>
-                <figure>
-                  <img id="histagent-context-preview" alt="Contextual H&amp;E view around the selected spot">
-                  <figcaption>Context · 220 µm</figcaption>
-                </figure>
-              </div>
-              <p id="histagent-selected-coordinates">Loading official Visium coordinates…</p>
-            </details>
-            <details class="ha-evidence-panel" id="histagent-evidence-panel" name="spot-inspector">
+            <details class="ha-evidence-panel" id="histagent-evidence-panel">
               <summary><span class="ha-evidence-label"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 3h7l3 3v11H5zM11 3v4h4M8 10h4m-4 3h4"/></svg>Spot evidence</span><span id="histagent-evidence-badge">Not generated</span><span class="ha-disclosure-chevron" aria-hidden="true"></span></summary>
             <section class="atlas-ranked-section histagent-evidence-section">
               <header class="atlas-results-header">
@@ -212,14 +200,9 @@
               <header class="atlas-results-header">
                 <h2 id="histagent-conversation-title">Conversation</h2>
               </header>
-              <div class="atlas-chat" id="histagent-chat-log" aria-live="polite">
-                <div class="ha-chat-welcome" id="histagent-chat-welcome">
-                  <h3>Evidence card</h3>
-                  <p id="histagent-card-hint">Select a tissue spot to get started.</p>
-                  <button class="histagent-generate" id="histagent-chat-generate" type="button" disabled>Generate evidence card</button>
-                </div>
-              </div>
-              <details class="ha-chat-prompts">
+              <p class="ha-draft-hint">You can draft a question now. Generate the selected spot’s evidence card to send it.</p>
+              <div class="atlas-chat" id="histagent-chat-log" aria-live="polite"></div>
+              <details class="ha-chat-prompts" open>
                 <summary>Suggested questions</summary>
                 <div class="histagent-suggestions" id="histagent-suggestions">
                   <button type="button">Which genes support this interpretation?</button>
@@ -228,7 +211,7 @@
               </details>
               <form class="atlas-chat-form" id="histagent-chat-form">
                 <label class="sr-only" for="histagent-chat-input">Ask about the selected spot evidence</label>
-                <textarea id="histagent-chat-input" rows="2" placeholder="Generate an evidence card first" disabled></textarea>
+                <textarea id="histagent-chat-input" rows="2" placeholder="Draft a question about this spot…"></textarea>
                 <button type="submit" aria-label="Send question" disabled>↑</button>
               </form>
             </section>
@@ -238,6 +221,6 @@
     </main>
 
     <script src="/assets/site.js?v=20260729bio1"></script>
-    <script type="module" src="/assets/histagent-workbench.js?v=20261201leftsetup"></script>
+    <script type="module" src="/assets/histagent-workbench.js?v=20261202conversation"></script>
   </body>
 </html>
