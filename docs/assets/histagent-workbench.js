@@ -7,7 +7,6 @@ const LOCAL_DIAMETER_UM = 55;
 const CONTEXT_DIAMETER_UM = 220;
 const EXAMPLE_MANIFEST_URL = "/assets/gsm5924036-spots.json";
 const ATLAS_IMAGE_QUERY_KEY = "histagent-atlas-image-query";
-const ATLAS_EVIDENCE_QUERY_KEY = "histagent-atlas-evidence-query";
 
 const tissueImage = document.querySelector("#histagent-tissue-image");
 const tissueStage = document.querySelector("#histagent-tissue-stage");
@@ -34,7 +33,6 @@ const contextPreview = document.querySelector("#histagent-context-preview");
 const runStatus = document.querySelector("#histagent-run-status");
 const evidenceBadge = document.querySelector("#histagent-evidence-badge");
 const evidencePanel = document.querySelector("#histagent-evidence-panel");
-const atlasAction = document.querySelector("#histagent-atlas-action");
 const geneCount = document.querySelector("#histagent-gene-count");
 const geneList = document.querySelector("#histagent-gene-list");
 const evidenceFields = document.querySelector("#histagent-evidence-fields");
@@ -236,7 +234,6 @@ function setBusy(value) {
   inferencePending = value;
   updateCardActions();
   stageLoading.hidden = !value;
-  document.querySelector("#histagent-wait-example").hidden = !value;
 }
 
 function setWorkflowStep(name) {
@@ -568,7 +565,7 @@ function clearEvidenceForSelection() {
   geneList.replaceChildren();
   evidenceFields.innerHTML = `
     <div class="histagent-evidence-empty">
-      Analyze ${escapeHtml(selectedSpot?.id || "the selected spot")} with HistAgent.
+      Analyze the selected spot with HistAgent.
     </div>
   `;
   chatHistory = [];
@@ -577,7 +574,6 @@ function clearEvidenceForSelection() {
   chatInput.disabled = false;
   chatInput.placeholder = "Draft a question about this spot…";
   chatButton.disabled = true;
-  atlasAction.hidden = true;
 }
 
 function selectSpot(spot, options = {}) {
@@ -585,13 +581,13 @@ function selectSpot(spot, options = {}) {
   const changed = selectedSpot?.id !== spot.id;
   selectedSpot = spot;
   updateCardActions();
-  spotId.textContent = spot.id;
+  spotId.textContent = spot.barcode ? `Visium barcode: ${spot.barcode}` : `Spot ID: ${spot.id}`;
   renderSpots();
   updateCropPreviews();
   setWorkflowStep("spot");
   if (changed && !options.preserveEvidence) {
     clearEvidenceForSelection();
-    setStatus(`${spot.id} selected. Generate its evidence card to start a conversation.`);
+    setStatus("Generate an evidence card for the selected spot.");
   }
 }
 
@@ -726,11 +722,10 @@ function renderEvidence(evidence, badge = "Generated") {
   chatInput.disabled = false;
   chatInput.placeholder = "Ask about the selected spot";
   chatButton.disabled = false;
-  atlasAction.hidden = false;
   chatLog.innerHTML = `
     <div class="atlas-message assistant">
       <span>HistAgent</span>
-      <p>The evidence card for ${escapeHtml(evidence.spot?.id || "the selected spot")} is ready.${genes.length ? ` The highest-ranked genes are ${geneMarkup(genes.slice(0, 3))}.` : ""}</p>
+      <p>The evidence card for the selected spot is ready.${genes.length ? ` The highest-ranked genes are ${geneMarkup(genes.slice(0, 3))}.` : ""}</p>
     </div>
   `;
   setWorkflowStep("evidence");
@@ -801,7 +796,7 @@ async function generateEvidence() {
     // Image preparation and inference can finish after the user changes the
     // selection. Such a response must never become the new spot's evidence.
     if (!isCurrentSelection(selection)) return;
-    showRunPhase("Generating evidence card", `Requesting ranked genes for ${selection.spot.id}.`, "Generating card…");
+    showRunPhase("Generating evidence card", "Requesting ranked genes for the selected spot.", "Generating card…");
     const outputs = await generateHistAgentReadout({
       localBlob,
       contextBlob,
@@ -819,7 +814,7 @@ async function generateEvidence() {
       source: "HistAgent ranked molecular readout"
     });
     renderEvidence(evidence, "Generated");
-    setStatus(`${genes.length} ranked genes generated for ${selection.spot.id}.`);
+    setStatus(`${genes.length} ranked genes generated.`);
   } catch (error) {
     console.error(error);
     if (!isCurrentSelection(selection)) return;
@@ -1169,18 +1164,6 @@ if (typeof ResizeObserver === "function") {
   window.addEventListener("resize", redrawViewer);
 }
 generateButton.addEventListener("click", generateEvidence);
-
-atlasAction.addEventListener("click", () => {
-  if (!currentEvidence) return;
-  try {
-    window.sessionStorage.setItem(ATLAS_EVIDENCE_QUERY_KEY, JSON.stringify(currentEvidence));
-  } catch (error) {
-    console.error(error);
-    setStatus("The evidence card could not be transferred to Atlas Explorer.", true);
-    return;
-  }
-  window.location.href = "/atlas-explorer/?mode=image";
-});
 
 chatForm.addEventListener("submit", (event) => {
   event.preventDefault();

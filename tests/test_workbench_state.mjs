@@ -424,7 +424,7 @@ test("late startup failure cannot overwrite a successful explicit analysis", asy
   await app.run("generateEvidence()");
   probe.reject(new Error("Service unavailable"));
   await checking;
-  assert.equal(app.node("#histagent-run-status").textContent, "2 ranked genes generated for S001.");
+  assert.equal(app.node("#histagent-run-status").textContent, "2 ranked genes generated.");
   assert.equal(app.node("#histagent-chat-input").disabled, false);
 });
 
@@ -502,13 +502,11 @@ test("explicit analysis waits for cold-start readiness then submits once", async
   assert.match(app.node("#histagent-run-status").textContent, /waking up.*Analysis will start/);
   assert.equal(app.node("#histagent-stage-title").textContent, "Starting the model");
   assert.equal(app.node("#histagent-stage-description").textContent, app.node("#histagent-run-status").textContent);
-  assert.equal(app.node("#histagent-wait-example").hidden, false);
   assert.equal(submissions, 0);
   assert.equal(app.node("#histagent-generate").disabled, true);
   ready.resolve({ status: "available" });
   await analysis;
   assert.equal(submissions, 1);
-  assert.equal(app.node("#histagent-wait-example").hidden, true);
   assert.equal(app.node("#histagent-results").dataset.ready, "true");
 });
 
@@ -550,5 +548,5 @@ test("obsolete startup progress cannot overwrite explicit analysis", async () =>
   assert.equal(startup.shouldContinue(), false);
   probe.resolve(null);
   await checking;
-  assert.equal(app.node("#histagent-run-status").textContent, "2 ranked genes generated for S001.");
+  assert.equal(app.node("#histagent-run-status").textContent, "2 ranked genes generated.");
 });
