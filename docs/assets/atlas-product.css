@@ -192,3 +192,34 @@
   .atlas-explorer-page .atlas-map-panel { padding:16px 8px; }
   .atlas-explorer-page .atlas-filter-options { min-width:0; }
 }
+
+/* Put the query type with its input. The rail below is for narrowing results. */
+.atlas-explorer-page .atlas-product > .atlas-product-bar {
+  grid-template-columns:clamp(150px,16vw,280px) auto minmax(0,1fr);
+  gap:18px;
+}
+.atlas-explorer-page .atlas-product-bar .atlas-segmented { width:auto; align-self:center; }
+.atlas-explorer-page .atlas-segmented button { min-width:64px; min-height:34px; padding:5px 12px; }
+.atlas-explorer-page .atlas-search { width:100%; justify-self:stretch; grid-template-columns:auto minmax(0,1fr) auto; }
+.atlas-explorer-page #atlas-search-mode { display:none; }
+.atlas-filter-title { margin:0 0 16px; color:#29382f; font:600 16px/1.4 var(--sans); }
+.atlas-explorer-page .atlas-evidence-panel > summary { justify-content:space-between; }
+.atlas-explorer-page .atlas-map-stage { box-shadow:none; }
+.atlas-explorer-page .atlas-ranked-section { padding-top:0; }
+@media (min-width:1100px) {
+  .atlas-explorer-page .atlas-product { display:flex; flex-direction:column; height:calc(100dvh - var(--ha-header-height) - 1px); min-height:530px; }
+  .atlas-explorer-page .atlas-product > .atlas-product-bar { flex:none; }
+  .atlas-explorer-page .atlas-workspace { flex:1; height:auto; min-height:0; }
+  .atlas-explorer-page .atlas-field { margin-bottom:11px; }
+  .atlas-explorer-page .atlas-controls { padding-block:18px; }
+  .atlas-explorer-page .atlas-map-panel { padding:16px; }
+}
+@media (max-width:760px) {
+  .atlas-explorer-page .atlas-product > .atlas-product-bar { grid-template-columns:minmax(0,1fr) auto; gap:8px; }
+  .atlas-explorer-page .atlas-product-bar .atlas-search { grid-column:1 / -1; }
+  .atlas-explorer-page .atlas-segmented button { min-height:38px; min-width:54px; }
+  .atlas-explorer-page .atlas-controls { padding:4px 16px; }
+  .atlas-explorer-page .atlas-filter-title { display:none; }
+  .atlas-explorer-page .atlas-filter-disclosure { border-top:none; }
+  .atlas-explorer-page #atlas-text-filters[hidden] { display:none; }
+}

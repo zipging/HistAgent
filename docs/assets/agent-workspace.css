@@ -324,3 +324,35 @@
   .histagent-page .ha-chat-welcome p { font-size:14px; line-height:1.5; }
   .histagent-page .atlas-chat-form textarea { min-height:76px; }
 }
+
+/* Group source settings on the left and the selected tissue evidence on the right. */
+.histagent-page .atlas-main { width:100%; }
+.ha-specimen-fields { padding-top:12px; border-top:1px solid var(--ha-line); }
+@media(max-width:760px) {
+  .ha-specimen-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+}
+.histagent-page .ha-example-actions { display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 16px; margin:6px 0 18px; }
+.histagent-page .ha-example-actions .histagent-example-button { width:auto; margin:0; padding:4px 0; min-height:0; }
+.ha-example-actions a { color:#255640; font-size:14px; text-underline-offset:3px; }
+.histagent-page .ha-spot-inspector { margin:0; padding:14px 16px; border:0; border-bottom:1px solid var(--ha-line); }
+.ha-spot-inspector summary { cursor:pointer; color:#273d31; font:600 15px/1.4 var(--sans); }
+.ha-spot-inspector > b { display:block; color:#55645c; margin:4px 0 9px; font:14px/1.4 var(--mono); overflow-wrap:anywhere; }
+.histagent-page .ha-spot-inspector .histagent-crop-pair { max-width:260px; }
+.histagent-page .ha-spot-inspector .histagent-crop-pair figure { border:0; border-radius:0; }
+.histagent-page .ha-spot-inspector .histagent-crop-pair figcaption { padding:5px 0 0; text-align:left; }
+.histagent-page .ha-spot-inspector p { margin:5px 0 0; font:13px/1.4 var(--mono); }
+.histagent-page .histagent-results { grid-template-rows:auto auto minmax(0,1fr); }
+.histagent-page .histagent-results[data-ready=false] { grid-template-rows:auto minmax(0,1fr); }
+.histagent-page .histagent-results[data-ready=false] .atlas-results-header { display:none; }
+.histagent-page .histagent-results[data-ready=false] .histagent-chat-section { display:block; }
+.histagent-page .histagent-results[data-ready=false] .ha-chat-welcome { text-align:left; margin:0; padding:0; }
+.ha-chat-welcome p { margin-inline:0; }
+@media(min-width:1100px) and (min-height:600px) {
+  .histagent-page .histagent-results { border-left:1px solid var(--ha-line); }
+  .histagent-page .histagent-results[data-ready=true] .ha-evidence-panel[open] { max-height:28dvh; }
+  .histagent-page .histagent-results[data-ready=true] .ha-spot-inspector .histagent-crop-pair { max-width:170px; }
+}
+
+.histagent-page .histagent-parameter-grid { grid-template-columns:1fr; padding-top:12px; border-top:1px solid var(--ha-line); }
+.histagent-page .histagent-parameter-grid > :is(label,div) { grid-template-columns:minmax(0,1fr) minmax(112px,1.15fr); align-items:center; }
+.histagent-page .histagent-parameter-grid > div > strong { min-height:0; padding:0; border:0; background:transparent; text-align:left; font-weight:500; }

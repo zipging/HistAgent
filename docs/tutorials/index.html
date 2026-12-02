@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="/assets/design-system.css?v=20261114-figure2-logo1">
   <link rel="stylesheet" href="/assets/editorial.css?v=20261114-lighttable">
     <link rel="stylesheet" href="/assets/product-shell.css?v=20261201white">
-  <link rel="stylesheet" href="/assets/tutorial-product.css?v=20261201white">
+  <link rel="stylesheet" href="/assets/tutorial-product.css?v=20261202layout">
 </head>
 <body class="ha-product-site ha-tutorials tutorial-contents">
 
@@ -37,7 +37,11 @@
       <header class="nb-overview-hero">
         <h1>Tutorials</h1>
         <p class="lede">Reproduce the HistAgent analyses with five executable notebooks. Each includes the code, figures and results.</p>
-        <a href="#how-to-use-the-notebooks">How to run a notebook ↓</a>
+        <details class="notebook-setup" id="how-to-use-the-notebooks">
+          <summary>How to run a notebook</summary>
+          <p>Choose a tutorial and select <strong>Download .ipynb</strong>. Start Jupyter with <code>python -m jupyter lab</code>, open the notebook, follow its installation cell and select <strong>Run All</strong>.</p>
+          <p>Each notebook downloads its inputs from <a href="https://huggingface.co/datasets/wli13/HistAgent-data">HistAgent-data</a>. The clinical tutorial uses a pretrained ABMIL model.</p>
+        </details>
       </header>
       <nav class="nb-library" id="choose-a-workflow" aria-label="Tutorials">
         <ol>
@@ -48,16 +52,7 @@
           <li><a href="/tutorials/st-atlas-retrieval/"><h2>Search the spatial transcriptomics atlas</h2><p>Explore measured tissue locations and run representative natural-language and H&E image queries.</p></a></li>
         </ol>
       </nav>
-      <section class="nb-overview-section nb-reading-note" id="how-to-use-the-notebooks">
-        <div>
-          <h2>How to use the notebooks</h2>
-        </div>
-        <div>
-          <p>Open a tutorial and use <strong>Download .ipynb</strong> to save the notebook. Follow its installation cell, start Jupyter with <code>python -m jupyter lab</code>, open the downloaded file and choose <strong>Run All</strong>.</p>
-          <p>The first run downloads the required files from <a href="https://huggingface.co/datasets/wli13/HistAgent-data">HistAgent-data</a>. Each notebook downloads only the files required for its workflow. The clinical tutorial uses a released ABMIL model instead of training one from scratch.</p>
 
-        </div>
-      </section>
     </main>
   </div>
 

@@ -16,7 +16,7 @@
     <link rel="stylesheet" href="/assets/design-system.css?v=20261114-figure2-logo1">
     <link rel="stylesheet" href="/assets/editorial.css?v=20261114-lighttable">
     <link rel="stylesheet" href="/assets/product-shell.css?v=20261201white">
-    <link rel="stylesheet" href="/assets/atlas-product.css?v=20261201white">
+    <link rel="stylesheet" href="/assets/atlas-product.css?v=20261202layout">
   </head>
   <body class="atlas-page atlas-explorer-page ha-product-site">
     <a class="skip-link" href="#atlas-workbench">Skip to Atlas Explorer</a>
@@ -40,6 +40,10 @@
       <section class="atlas-product" aria-label="HistAgent Atlas Explorer">
         <header class="atlas-product-bar">
           <div class="ha-workspace-heading"><h1>Atlas Explorer</h1></div>
+          <div class="atlas-segmented" role="tablist" aria-label="Query mode">
+            <button type="button" role="tab" aria-selected="true" data-query-mode="text">Text</button>
+            <button type="button" role="tab" aria-selected="false" data-query-mode="image">Image</button>
+          </div>
           <form class="atlas-search" id="atlas-search-form">
             <label class="sr-only" for="atlas-query">Biological query</label>
             <span class="atlas-search-icon" aria-hidden="true"></span>
@@ -51,25 +55,13 @@
               autocomplete="off"
               spellcheck="true"
             >
-            <span class="atlas-search-mode" id="atlas-search-mode">Text</span>
+            <span hidden class="atlas-search-mode" id="atlas-search-mode">Text</span>
             <button type="submit" id="atlas-search-button">Search</button>
           </form>
         </header>
 
         <div class="atlas-workspace">
-          <aside class="atlas-controls" aria-labelledby="query-setup-title">
-            <div class="atlas-panel-heading">
-              <p id="query-setup-title">Query setup</p>
-            </div>
-
-            <div class="atlas-field">
-              <span class="atlas-label">Query mode</span>
-              <div class="atlas-segmented" role="tablist" aria-label="Query mode">
-                <button type="button" role="tab" aria-selected="true" data-query-mode="text">Text</button>
-                <button type="button" role="tab" aria-selected="false" data-query-mode="image">Image</button>
-              </div>
-            </div>
-
+          <aside class="atlas-controls" aria-label="Atlas query settings">
             <div class="atlas-image-query" id="atlas-image-query" hidden>
               <label class="atlas-upload" for="atlas-image-input">
                 <input id="atlas-image-input" type="file" accept="image/*">
@@ -82,6 +74,7 @@
             </div>
 
             <div id="atlas-text-filters">
+              <h2 class="atlas-filter-title">Search filters</h2>
               <input id="atlas-show-filters" class="atlas-show-filters" type="checkbox" aria-controls="atlas-filter-options">
               <label for="atlas-show-filters" class="atlas-filter-disclosure">Search filters</label>
               <div class="atlas-filter-options" id="atlas-filter-options">
@@ -222,12 +215,8 @@
 
           <aside class="atlas-results" aria-label="Retrieved evidence and follow-up analysis">
             <details class="atlas-evidence-panel" open>
-              <summary><span>Retrieved evidence</span><span class="atlas-evidence-caption">Ranked spots</span><span class="atlas-disclosure-chevron" aria-hidden="true"></span></summary>
+              <summary><span>Ranked spots</span><span class="atlas-disclosure-chevron" aria-hidden="true"></span></summary>
             <section class="atlas-ranked-section">
-              <header class="atlas-results-header">
-                <h2>Ranked evidence cards</h2>
-                <span>Top 3</span>
-              </header>
               <div class="atlas-cards" id="atlas-evidence-cards">
                 <article class="atlas-evidence-card">
                   <div class="atlas-card-title"><span class="rank rank-one">1</span><strong>Cancer cell</strong><b>0.54</b></div>
@@ -251,7 +240,6 @@
             <section class="atlas-chat-section">
               <header class="atlas-results-header">
                 <h2>Conversation</h2>
-                <span class="atlas-conversation-context">Retrieval-grounded analysis</span>
               </header>
               <div class="atlas-chat" id="atlas-chat-log" aria-live="polite">
                 <div class="atlas-message user">

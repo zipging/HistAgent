@@ -154,3 +154,7 @@
  .nb-mobile-chapters summary {font-size:16px;cursor:pointer;color:#205542;}
  .ha-tutorials .nb-mobile-chapters .nb-subnav {display:grid;margin:10px 0;padding:0 12px;}
 }
+
+.notebook-setup { margin-top:24px; border-top:1px solid var(--nb-line); }
+.notebook-setup summary { cursor:pointer; padding:14px 0; color:#205542; font:500 16px/1.45 var(--sans); }
+.notebook-setup p { font:16px/1.6 var(--sans); margin:4px 0 14px; overflow-wrap:anywhere; }

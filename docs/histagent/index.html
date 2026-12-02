@@ -14,7 +14,7 @@
     <link rel="stylesheet" href="/assets/design-system.css?v=20261114-figure2-logo1">
     <link rel="stylesheet" href="/assets/editorial.css?v=20261114-lighttable">
     <link rel="stylesheet" href="/assets/product-shell.css?v=20261201white">
-    <link rel="stylesheet" href="/assets/agent-workspace.css?v=20261202viewport">
+    <link rel="stylesheet" href="/assets/agent-workspace.css?v=20261202specimen">
   </head>
   <body class="atlas-page histagent-page ha-product-site">
     <a class="skip-link" href="#histagent-workbench">Skip to HistAgent</a>
@@ -48,9 +48,6 @@
           <aside class="histagent-controls" aria-label="Image and spot setup">
             <details id="histagent-settings" open>
               <summary>Image settings</summary>
-              <div class="atlas-panel-heading">
-                <p>Tissue image</p>
-              </div>
 
               <label class="histagent-upload" id="histagent-upload-zone" for="histagent-file">
                 <input id="histagent-file" type="file" accept="image/png,image/jpeg,image/webp">
@@ -60,47 +57,51 @@
                   <small>PNG, JPEG or WebP</small>
                 </span>
               </label>
-              <button class="histagent-example-button" id="histagent-example" type="button">Reset to RCC example</button>
-              <a href="/histagent/example/">View example result</a>
+              <div class="ha-example-actions">
+                <button class="histagent-example-button" id="histagent-example" type="button">Reset example</button>
+                <a href="/histagent/example/">Saved result</a>
+              </div>
 
-              <label class="atlas-field" for="histagent-species">
-                <span class="atlas-label">Species</span>
-                <select id="histagent-species">
-                  <option value="human" selected>Human</option>
-                  <option value="mouse">Mouse</option>
-                  <option value="unknown">Unknown</option>
-                </select>
-              </label>
+              <div class="ha-specimen-fields">
+                <label class="atlas-field" for="histagent-species">
+                  <span class="atlas-label">Species</span>
+                  <select id="histagent-species">
+                    <option value="human" selected>Human</option>
+                    <option value="mouse">Mouse</option>
+                    <option value="unknown">Unknown</option>
+                  </select>
+                </label>
 
-              <label class="atlas-field" for="histagent-organ">
-                <span class="atlas-label">Organ</span>
-                <select id="histagent-organ">
-                  <option value="Unknown">Unknown</option>
-                  <option value="bone">Bone</option>
-                  <option value="brain">Brain</option>
-                  <option value="breast">Breast</option>
-                  <option value="cervix">Cervix</option>
-                  <option value="colon">Colon</option>
-                  <option value="endometrium">Endometrium</option>
-                  <option value="glioblastoma">Glioblastoma</option>
-                  <option value="glioma">Glioma</option>
-                  <option value="heart">Heart</option>
-                  <option value="kidney" selected>Kidney</option>
-                  <option value="liver">Liver</option>
-                  <option value="lung">Lung</option>
-                  <option value="lymph node">Lymph node</option>
-                  <option value="melanoma">Melanoma</option>
-                  <option value="mouth">Mouth</option>
-                  <option value="muscle">Muscle</option>
-                  <option value="ovary">Ovary</option>
-                  <option value="pancreas">Pancreas</option>
-                  <option value="prostate">Prostate</option>
-                  <option value="skin">Skin</option>
-                  <option value="spleen">Spleen</option>
-                  <option value="stomach">Stomach</option>
-                  <option value="thymus">Thymus</option>
-                </select>
-              </label>
+                <label class="atlas-field" for="histagent-organ">
+                  <span class="atlas-label">Organ</span>
+                  <select id="histagent-organ">
+                    <option value="Unknown">Unknown</option>
+                    <option value="bone">Bone</option>
+                    <option value="brain">Brain</option>
+                    <option value="breast">Breast</option>
+                    <option value="cervix">Cervix</option>
+                    <option value="colon">Colon</option>
+                    <option value="endometrium">Endometrium</option>
+                    <option value="glioblastoma">Glioblastoma</option>
+                    <option value="glioma">Glioma</option>
+                    <option value="heart">Heart</option>
+                    <option value="kidney" selected>Kidney</option>
+                    <option value="liver">Liver</option>
+                    <option value="lung">Lung</option>
+                    <option value="lymph node">Lymph node</option>
+                    <option value="melanoma">Melanoma</option>
+                    <option value="mouth">Mouth</option>
+                    <option value="muscle">Muscle</option>
+                    <option value="ovary">Ovary</option>
+                    <option value="pancreas">Pancreas</option>
+                    <option value="prostate">Prostate</option>
+                    <option value="skin">Skin</option>
+                    <option value="spleen">Spleen</option>
+                    <option value="stomach">Stomach</option>
+                    <option value="thymus">Thymus</option>
+                  </select>
+                </label>
+              </div>
 
               <div class="histagent-parameter-grid">
                 <label for="histagent-mpp">
@@ -115,25 +116,6 @@
                   <strong>55 µm</strong>
                 </div>
               </div>
-
-              <section class="histagent-selected-spot" aria-labelledby="selected-spot-title">
-                <div class="histagent-control-heading">
-                  <span id="selected-spot-title">Selected spot views</span>
-                  <b id="selected-spot-id">Loading…</b>
-                </div>
-                <div class="histagent-crop-pair">
-                  <figure>
-                    <img id="histagent-local-preview" alt="Local H&amp;E view for the selected spot">
-                    <figcaption>Local · 55 µm</figcaption>
-                  </figure>
-                  <figure>
-                    <img id="histagent-context-preview" alt="Contextual H&amp;E view around the selected spot">
-                    <figcaption>Context · 220 µm</figcaption>
-                  </figure>
-                </div>
-                <p id="histagent-selected-coordinates">Loading official Visium coordinates…</p>
-              </section>
-
             </details>
           </aside>
 
@@ -187,7 +169,22 @@
           </section>
 
           <aside id="histagent-results" data-ready="false" class="atlas-results histagent-results" aria-label="Spot evidence and analysis">
-            <details class="ha-evidence-panel" id="histagent-evidence-panel">
+            <details class="histagent-selected-spot ha-spot-inspector" name="spot-inspector" open>
+              <summary>Selected spot views</summary>
+              <b id="selected-spot-id">Loading…</b>
+              <div class="histagent-crop-pair">
+                <figure>
+                  <img id="histagent-local-preview" alt="Local H&amp;E view for the selected spot">
+                  <figcaption>Local · 55 µm</figcaption>
+                </figure>
+                <figure>
+                  <img id="histagent-context-preview" alt="Contextual H&amp;E view around the selected spot">
+                  <figcaption>Context · 220 µm</figcaption>
+                </figure>
+              </div>
+              <p id="histagent-selected-coordinates">Loading official Visium coordinates…</p>
+            </details>
+            <details class="ha-evidence-panel" id="histagent-evidence-panel" name="spot-inspector">
               <summary><span class="ha-evidence-label"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 3h7l3 3v11H5zM11 3v4h4M8 10h4m-4 3h4"/></svg>Spot evidence</span><span id="histagent-evidence-badge">Not generated</span><span class="ha-disclosure-chevron" aria-hidden="true"></span></summary>
             <section class="atlas-ranked-section histagent-evidence-section">
               <header class="atlas-results-header">
@@ -217,8 +214,7 @@
               </header>
               <div class="atlas-chat" id="histagent-chat-log" aria-live="polite">
                 <div class="ha-chat-welcome" id="histagent-chat-welcome">
-                  <img src="/assets/histagent-figure2-logo.png" width="48" height="48" alt="">
-                  <h3>Generate a card to start chatting</h3>
+                  <h3>Evidence card</h3>
                   <p id="histagent-card-hint">Select a tissue spot to get started.</p>
                   <button class="histagent-generate" id="histagent-chat-generate" type="button" disabled>Generate evidence card</button>
                 </div>
